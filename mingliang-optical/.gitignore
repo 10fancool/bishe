@@ -1,0 +1,39 @@
+# Java / Maven
+backend/**/target/
+*.class
+
+# Frontend
+frontend-v2/**/node_modules/
+frontend-v2/**/dist/
+frontend-v2/.buildtmp/
+# esbuild 在 Windows 下的构建临时目录（见 README 常见问题 ⑤）
+frontend-v2/.tmp-build/
+frontend-v2/.tmp-esbuild/
+npm-debug.log*
+
+# Local runtime
+logs/
+uploads/
+.env
+deploy/.env
+# 本地模型密钥，绝对不要提交
+agent.env
+
+# IDE and OS
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Temporary files
+*.tmp
+*.log
+
+# 公网演示（内网穿透）：二进制、日志、临时地址都不入库
+tunnel/bin/
+tunnel/logs/
+tunnel/urls.json
+tunnel/pids.json
+tunnel/public-url.txt
+frontend-v2/apps/*/dist-public/

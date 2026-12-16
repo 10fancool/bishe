@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23123a34'/%3E%3Ccircle cx='24' cy='33' r='10' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='42' cy='33' r='10' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <title>明亮视光 · 统一入口</title>
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 28px;
+      color: #17211f;
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        linear-gradient(rgba(15, 118, 110, 0.03) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15, 118, 110, 0.03) 1px, transparent 1px),
+        #f4f6f5;
+      background-size: 32px 32px;
+    }
+    .shell {
+      width: min(1080px, 100%);
+      display: grid;
+      grid-template-columns: 1.08fr 0.92fr;
+      overflow: hidden;
+      border: 1px solid #e2e8e5;
+      border-radius: 18px;
+      background: #fff;
+      box-shadow: 0 34px 90px -54px rgba(16, 38, 34, 0.48);
+    }
+    .intro {
+      position: relative;
+      min-height: 610px;
+      padding: 44px;
+      overflow: hidden;
+      color: #fff;
+      background: #102622;
+    }
+    .intro::before {
+      position: absolute;
+      top: -170px;
+      right: -150px;
+      width: 450px;
+      height: 450px;
+      border: 1px solid rgba(255,255,255,.08);
+      border-radius: 50%;
+      content: "";
+      box-shadow: 0 0 0 58px rgba(255,255,255,.022), 0 0 0 118px rgba(255,255,255,.014);
+    }
+    .brand { position: relative; display: flex; align-items: center; gap: 12px; }
+    .logo {
+      width: 40px;
+      height: 40px;
+      display: grid;
+      place-items: center;
+      border: 1px solid rgba(255,255,255,.14);
+      border-radius: 10px;
+      background: #0f766e;
+      font-size: 17px;
+      font-weight: 700;
+    }
+    .brand h1 { font-size: 17px; font-weight: 650; letter-spacing: .3px; }
+    .brand p { margin-top: 3px; color: rgba(255,255,255,.4); font-size: 9px; letter-spacing: 1.5px; }
+    .copy { position: relative; margin-top: 104px; max-width: 460px; }
+    .eyebrow { color: #7bc4bb; font-size: 10px; font-weight: 650; letter-spacing: 1.8px; }
+    .copy h2 {
+      margin-top: 14px;
+      font-size: clamp(34px, 4vw, 49px);
+      font-weight: 620;
+      line-height: 1.2;
+      letter-spacing: -1.7px;
+    }
+    .copy > p { margin-top: 18px; color: rgba(255,255,255,.52); font-size: 13px; line-height: 1.9; }
+    .capabilities {
+      position: relative;
+      display: grid;
+      gap: 1px;
+      margin-top: 38px;
+      overflow: hidden;
+      border: 1px solid rgba(255,255,255,.09);
+      border-radius: 12px;
+      background: rgba(255,255,255,.07);
+    }
+    .capability { display: grid; grid-template-columns: 30px 1fr; gap: 10px; padding: 14px 16px; background: rgba(16,38,34,.72); }
+    .capability span { color: #72b4ac; font: 600 10px ui-monospace, Consolas, monospace; }
+    .capability b { font-size: 12px; font-weight: 560; }
+    .capability em { display: block; margin-top: 4px; color: rgba(255,255,255,.38); font-size: 10px; font-style: normal; }
+    .access { display: flex; flex-direction: column; justify-content: center; padding: 50px 46px; }
+    .kicker { color: #87918e; font-size: 10px; letter-spacing: 1.2px; }
+    .access h2 { margin-top: 13px; font-size: 26px; font-weight: 650; letter-spacing: -.7px; }
+    .access > p { margin-top: 8px; color: #87918e; font-size: 12px; line-height: 1.7; }
+    .entry {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      min-height: 68px;
+      margin-top: 14px;
+      padding: 0 18px;
+      border: 1px solid #dfe6e3;
+      border-radius: 10px;
+      color: #24322f;
+      text-decoration: none;
+      background: #fff;
+      transition: .16s ease;
+    }
+    .entry:first-of-type { margin-top: 28px; }
+    .entry:hover { border-color: #0f766e; background: #f7fbfa; transform: translateY(-1px); }
+    .entry b { display: block; font-size: 13px; font-weight: 620; }
+    .entry span { display: block; margin-top: 4px; color: #87918e; font-size: 10.5px; }
+    .entry i { color: #0f766e; font-size: 18px; font-style: normal; }
+    .accounts { margin-top: 30px; padding-top: 22px; border-top: 1px solid #eef2f0; }
+    .accounts .title { margin-bottom: 9px; color: #9aa4a1; font-size: 9.5px; letter-spacing: 1px; }
+    .row { display: flex; justify-content: space-between; padding: 6px 0; color: #4c5a57; font-size: 11px; }
+    code { padding: 2px 6px; border-radius: 4px; color: #115e59; background: #eef7f5; font: 10.5px ui-monospace, Consolas, monospace; }
+    .note { margin-top: 22px; color: #a0aaa7; font-size: 10px; line-height: 1.7; }
+    @media (max-width: 820px) {
+      .shell { grid-template-columns: 1fr; }
+      .intro { display: none; }
+      .access { min-height: 620px; }
+    }
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <section class="intro">
+      <div class="brand">
+        <div class="logo">明</div>
+        <div>
+          <h1>明亮视光</h1>
+          <p>视光运营系统</p>
+        </div>
+      </div>
+      <div class="copy">
+        <span class="eyebrow">连锁视光管理系统</span>
+        <h2>一条清晰的<br>验光配镜服务链路</h2>
+        <p>顾客在线预约与选品，门店完成验光、处方复核、订单履约和取镜服务。</p>
+        <div class="capabilities">
+          <div class="capability"><span>01</span><div><b>电子验光档案</b><em>处方、复核与历史报告</em></div></div>
+          <div class="capability"><span>02</span><div><b>库存与订单</b><em>门店库存、状态机与履约节点</em></div></div>
+          <div class="capability"><span>03</span><div><b>多门店运营</b><em>数据隔离与总部经营汇总</em></div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="access">
+      <span class="kicker">电脑端访问</span>
+      <h2>选择入口</h2>
+      <p>系统按身份分为三个入口：顾客自助、门店作业、总部与平台治理。三端登录态互相隔离。</p>
+
+      <a class="entry" id="customer-entry" href="#">
+        <div><b>顾客服务</b><span>就近预约、自助选镜、查看订单进度与验光报告</span></div>
+        <i>→</i>
+      </a>
+      <a class="entry" id="console-entry" href="#">
+        <div><b>门店工作台</b><span>今日待办、预约核销、验光建档、处方复核、加工与取镜</span></div>
+        <i>→</i>
+      </a>
+      <a class="entry" id="admin-entry" href="#">
+        <div><b>总部与平台管理</b><span>商品、门店、会员运营；账号、审计与字段策略</span></div>
+        <i>→</i>
+      </a>
+
+      <div class="accounts">
+        <div class="title">演示账号</div>
+        <div class="row"><span>顾客</span><code>customer01 / 123456</code></div>
+        <div class="row"><span>店长</span><code>manager01 / 123456</code></div>
+        <div class="row"><span>验光师</span><code>opto01 / 123456</code></div>
+        <div class="row"><span>店员</span><code>sales01 / 123456</code></div>
+        <div class="row"><span>管理员</span><code>admin / 123456</code></div>
+      </div>
+      <p class="note">三端均为 PC Web。演示前执行 <code>node deploy/seed/demo.js</code> 可一键重建主链路数据。</p>
+    </section>
+  </main>
+  <script>
+    // frontend-v2 三端端口：顾客 5181 / 店铺 5182 / 管理 5183
+    var host = location.hostname || 'localhost';
+    document.getElementById('customer-entry').href = 'http://' + host + ':5181/';
+    document.getElementById('console-entry').href = 'http://' + host + ':5182/';
+    document.getElementById('admin-entry').href = 'http://' + host + ':5183/';
+  </script>
+</body>
+</html>

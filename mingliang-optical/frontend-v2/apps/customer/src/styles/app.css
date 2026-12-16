@@ -1,0 +1,49 @@
+/* 顾客端专属的少量补充样式，其余交给设计令牌与 Element Plus */
+
+/*
+ * 只覆盖「实心主按钮」的配色。
+ * 之前这里直接写 .el-button--primary，会把 plain / text / link 变体一起改掉：
+ * plain 按钮被涂成实心墨绿底，而它的文字仍是墨绿主色 → 同色不可见，
+ * 只有 hover 时 Element 把文字切成白色才“显示出来”。
+ */
+.ml-scope-customer .el-button--primary:not(.is-plain):not(.is-text):not(.is-link) {
+  --el-button-bg-color: var(--ml-brand);
+  --el-button-border-color: var(--ml-brand);
+  --el-button-hover-bg-color: var(--ml-brand-hover);
+  --el-button-hover-border-color: var(--ml-brand-hover);
+}
+
+/* plain 主按钮：浅底 + 主色文字，hover 再转实心（保留 Element 的层次语义） */
+.ml-scope-customer .el-button--primary.is-plain {
+  --el-button-bg-color: var(--ml-brand-soft);
+  --el-button-border-color: var(--ml-brand-line);
+  --el-button-text-color: var(--ml-brand);
+  --el-button-hover-bg-color: var(--ml-brand);
+  --el-button-hover-border-color: var(--ml-brand);
+  --el-button-hover-text-color: #fff;
+}
+
+.ml-scope-customer .el-input__wrapper {
+  border-radius: var(--ml-radius);
+}
+
+/* 取镜门店下拉：选项是「门店名 + 城市·地址」两行内容，
+   而 Element 把每条选项锁成 34px 单行并 overflow:hidden，
+   第二行会被裁掉、紧贴下一条选项，看起来就是文字叠在一起。
+   下拉层是 teleport 到 body 的，作用域样式改不到，所以写在这里。 */
+.store-select-popper .el-select-dropdown__item {
+  height: auto;
+  min-height: 46px;
+  padding: 8px 32px 8px 20px;
+  line-height: 1.4;
+  white-space: normal;
+}
+
+/* 选中项加粗会把「城市·地址」那行也压重，这里只给门店名加粗 */
+.store-select-popper .el-select-dropdown__item.is-selected {
+  font-weight: 400;
+}
+
+.store-select-popper .el-select-dropdown__item.is-selected .opt-name {
+  font-weight: 500;
+}

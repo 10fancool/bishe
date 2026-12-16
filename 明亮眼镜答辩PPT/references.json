@@ -1,0 +1,284 @@
+{
+  "references": [
+    {
+      "id": 1,
+      "fact": "项目名称为“连锁眼镜门店验光配镜管理系统”，界面品牌为“明亮视光”。",
+      "sources": [
+        {"source": "mingliang-optical/backend/pom.xml", "locator": "第11-12行", "evidence": "<name>mingliang-optical</name><description>连锁眼镜门店验光配镜管理系统</description>"},
+        {"source": "明亮眼镜答辩PPT/screenshots/顾客端-首页.png", "locator": "页面左上角", "evidence": "界面显示“明亮视光”。"}
+      ],
+      "kind": "direct",
+      "status": "当前代码与运行界面确认"
+    },
+    {
+      "id": 2,
+      "fact": "系统包含顾客端、门店工作台、总部管理端三个前端应用。",
+      "sources": [
+        {"source": "mingliang-optical/frontend-v2/package.json", "locator": "第9-16行", "evidence": "脚本包含 dev:customer、dev:console、dev:admin，并分别对应三个 workspace。"},
+        {"source": "明亮眼镜答辩PPT/runtime-pages.json", "locator": "records", "evidence": "已分别登录 5181、5182、5183 三端并获取页面。"}
+      ],
+      "kind": "direct",
+      "status": "当前代码与运行验证确认"
+    },
+    {
+      "id": 3,
+      "fact": "后端按 common、gateway、user、store、inventory、trade、agent 模块组织，其中本地运行网关及五个业务服务进程。",
+      "sources": [
+        {"source": "mingliang-optical/backend/pom.xml", "locator": "第14-22行", "evidence": "modules 包含 ml-common、ml-gateway、ml-user、ml-store、ml-inventory、ml-trade、ml-agent。"},
+        {"source": "mingliang-optical/start-local.ps1", "locator": "第40-42行", "evidence": "启动 user、inventory、store、trade、agent、gateway 六个服务。"}
+      ],
+      "kind": "direct",
+      "status": "当前代码与启动脚本确认"
+    },
+    {
+      "id": 4,
+      "fact": "前端使用 Vue 3、Vue Router、Vite、Element Plus，总部端使用 ECharts。",
+      "sources": [
+        {"source": "mingliang-optical/frontend-v2/apps/customer/package.json", "locator": "dependencies", "evidence": "vue ^3.5.13、vue-router ^4.4.5、element-plus ^2.8.8。"},
+        {"source": "mingliang-optical/frontend-v2/package.json", "locator": "devDependencies", "evidence": "vite ^5.4.11。"},
+        {"source": "mingliang-optical/frontend-v2/apps/admin/package.json", "locator": "dependencies", "evidence": "echarts ^5.6.0。"}
+      ],
+      "kind": "direct",
+      "status": "当前依赖配置确认"
+    },
+    {
+      "id": 5,
+      "fact": "后端采用 Java 17、Spring Boot 3.2.5、Spring Cloud、Spring Cloud Alibaba、MyBatis-Plus、JWT 与 Knife4j。",
+      "sources": [
+        {"source": "mingliang-optical/backend/pom.xml", "locator": "第24-36行及 dependencyManagement", "evidence": "java.version 17；spring-boot.version 3.2.5；spring-cloud.version 2023.0.1；spring-cloud-alibaba.version 2023.0.1.0；mybatis-plus.version 3.5.7；jjwt.version 0.12.5；knife4j.version 4.5.0。"}
+      ],
+      "kind": "direct",
+      "status": "当前依赖配置确认"
+    },
+    {
+      "id": 6,
+      "fact": "顾客端覆盖首页、选购、订单、结算、验光报告、积分、优惠券、消息、偏好与预约等页面。",
+      "sources": [
+        {"source": "mingliang-optical/frontend-v2/apps/customer/src/router/index.js", "locator": "第4-25行", "evidence": "routes 包含 /home、/shop、/orders、/checkout、/report、/points、/coupons、/messages、/preferences、/booking。"}
+      ],
+      "kind": "direct",
+      "status": "当前路由代码确认"
+    },
+    {
+      "id": 7,
+      "fact": "顾客端验光报告页展示处方信息、双眼屈光参数、瞳距与屈光变化趋势。",
+      "sources": [
+        {"source": "明亮眼镜答辩PPT/screenshots/顾客端-验光报告.png", "locator": "完整页面", "evidence": "页面显示处方信息、屈光参数、双眼瞳距、单眼瞳距、瞳高及屈光变化趋势。"}
+      ],
+      "kind": "direct",
+      "status": "当前运行界面，页面数据为演示数据"
+    },
+    {
+      "id": 8,
+      "fact": "门店工作台覆盖今日待办、预约、代客下单、排班、验光、处方复核、加工、订单、库存、维修、员工授权和敏感访问审批。",
+      "sources": [
+        {"source": "mingliang-optical/frontend-v2/apps/console/src/router/index.js", "locator": "第6-81行", "evidence": "routes 包含 /todo、/appointments、/delegated-order、/schedule、/optometry、/review、/lab、/orders、/inventory、/repair、/staff-grants、/access-approvals。"}
+      ],
+      "kind": "direct",
+      "status": "当前路由代码确认"
+    },
+    {
+      "id": 9,
+      "fact": "总部管理端覆盖运营概览、商品、门店、排班号源、会员、优惠券、营收报表、账号授权、审计、角色和字段策略。",
+      "sources": [
+        {"source": "mingliang-optical/frontend-v2/apps/admin/src/router/index.js", "locator": "第23-109行", "evidence": "routes 包含 home、products、stores、slots、members、coupons、report、users、audit、roles、policies。"}
+      ],
+      "kind": "direct",
+      "status": "当前路由代码确认"
+    },
+    {
+      "id": 10,
+      "fact": "订单主流程为待审核、待支付、待加工、加工中、质检/包装、待取镜、已完成；仅待审核与待支付允许取消，质检/包装可返回加工中。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-trade/src/main/java/com/mingliang/trade/enums/OrderStatus.java", "locator": "第14-23、35-47行", "evidence": "枚举定义七个正向状态及 CANCELLED；ALLOWED 明确各状态允许流转目标。"}
+      ],
+      "kind": "direct",
+      "status": "当前状态机代码确认"
+    },
+    {
+      "id": 11,
+      "fact": "加工单记录工序节点、顺序、状态、操作人和完成时间，并提供按加工单号查询节点与推进工序的接口。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-trade/src/main/java/com/mingliang/trade/entity/LabProcessNode.java", "locator": "第14-32行", "evidence": "字段包括 labNo、nodeCode、nodeName、seq、status、operator、finishTime。"},
+        {"source": "mingliang-optical/backend/ml-trade/src/main/java/com/mingliang/trade/controller/LabController.java", "locator": "第42-63行", "evidence": "提供 detail、nodes、advance 接口。"}
+      ],
+      "kind": "direct",
+      "status": "当前代码确认"
+    },
+    {
+      "id": 12,
+      "fact": "核心数据对象包括会员、门店、预约、验光记录、订单、订单明细、商品 SPU/SKU、库存、加工单与工序节点。",
+      "sources": [
+        {"source": "mingliang-optical/backend 各模块 entity 目录", "locator": "member、store、appointment、optometry_record、order_main、order_item、product_spu、product_sku、inventory、lab_order、lab_process_node 对应实体", "evidence": "当前实体类包括 Member、Store、Appointment、OptometryRecord、OrderMain、OrderItem、ProductSpu、ProductSku、Inventory、LabOrder、LabProcessNode。"}
+      ],
+      "kind": "direct",
+      "status": "当前实体代码确认"
+    },
+    {
+      "id": 13,
+      "fact": "预约记录关联会员、门店、验光师和号源，并记录预约状态、经办人及版本号。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-store/src/main/java/com/mingliang/store/entity/Appointment.java", "locator": "第21-43行", "evidence": "字段包括 memberId、storeId、optometristId、slotId、status、operatorUserId、operatorName、version。"}
+      ],
+      "kind": "direct",
+      "status": "当前实体代码确认"
+    },
+    {
+      "id": 14,
+      "fact": "验光记录包含双眼屈光参数、瞳距瞳高、风险等级、复核状态、草稿版本与更正关系，原记录不被覆盖。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-store/src/main/java/com/mingliang/store/entity/OptometryRecord.java", "locator": "第37-99行", "evidence": "包含 OD/OS 参数、PD/PH、riskLevel、reviewStatus、version、supersedesId；注释说明更正版本指向原始验光单，原始记录不被覆盖。"}
+      ],
+      "kind": "direct",
+      "status": "当前实体代码确认"
+    },
+    {
+      "id": 15,
+      "fact": "订单记录关联会员、经办人、处方和门店，并包含优惠券、积分、金额、取镜方式与取镜核销字段。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-trade/src/main/java/com/mingliang/trade/entity/OrderMain.java", "locator": "第20-64行", "evidence": "字段包括 memberId、operatorUserId、prescriptionId、storeId、memberCouponId、pointsUsed、totalAmount、pickupType、pickupCode、pickupStatus。"}
+      ],
+      "kind": "direct",
+      "status": "当前实体代码确认"
+    },
+    {
+      "id": 16,
+      "fact": "门店库存按 SKU 与门店记录在库量、锁定量、预警阈值和乐观锁版本，可用量等于在库量减锁定量。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-inventory/src/main/java/com/mingliang/inventory/entity/Inventory.java", "locator": "第8-32行", "evidence": "注释“可用量 = qty - locked”；字段包括 skuId、storeId、qty、locked、warnThreshold、version。"}
+      ],
+      "kind": "direct",
+      "status": "当前实体代码确认"
+    },
+    {
+      "id": 17,
+      "fact": "处方质控以等效球镜 ≤ -6.00D 判断高度近视，以柱镜绝对值 ≥ 2.00D 判断高散光，以双眼等效球镜差 ≥ 2.00D 判断屈光参差；命中任一规则即进入店长复核。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-store/src/main/java/com/mingliang/store/service/PrescriptionQcService.java", "locator": "第10-60行", "evidence": "定义三项阈值；evaluate 命中 reasons 后返回 riskLevel=HIGH、reviewStatus=PENDING；注释说明强制店长复核。"}
+      ],
+      "kind": "direct",
+      "status": "当前质控代码确认"
+    },
+    {
+      "id": 18,
+      "fact": "验光字段披露分 FULL、MASKED、HIDDEN 三级；无角色默认 HIDDEN，且禁止修改自己所在岗位的披露策略。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-store/src/main/java/com/mingliang/store/service/FieldPolicyService.java", "locator": "第25-29、41-55、58-69行", "evidence": "LEVELS 为 FULL/MASKED/HIDDEN；空角色返回 HIDDEN；修改自身岗位策略时抛出 403。"}
+      ],
+      "kind": "direct",
+      "status": "当前权限代码确认"
+    },
+    {
+      "id": 19,
+      "fact": "敏感访问由系统管理员发起，店长查询并审批或拒绝，系统管理员与店长均可撤销。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-user/src/main/java/com/mingliang/user/controller/SensitiveAccessController.java", "locator": "第29-67行", "evidence": "create/mine 要求 SYS_ADMIN；manager/approve/reject 要求 STORE_MGR；revoke 允许 SYS_ADMIN 与 STORE_MGR。"}
+      ],
+      "kind": "direct",
+      "status": "当前接口角色注解确认"
+    },
+    {
+      "id": 20,
+      "fact": "登录支持 BCrypt 密码校验与明文演示密码首次登录升级，连续失败 5 次锁定 15 分钟；网关每次请求可读取实时角色与账号状态。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-user/src/main/java/com/mingliang/user/service/AuthService.java", "locator": "第43-50、80-98、184-205、218-238行", "evidence": "MAX_LOGIN_FAILURES=5、LOGIN_LOCK_MINUTES=15；成功登录后非 $2 密码升级为 BCrypt；authContext 注释说明下一次请求读取实时权限。"}
+      ],
+      "kind": "direct",
+      "status": "当前认证代码确认"
+    },
+    {
+      "id": 21,
+      "fact": "前端路由按角色、视角和菜单权限限制入口，后端接口通过 RequireRole 再次鉴权。",
+      "sources": [
+        {"source": "mingliang-optical/frontend-v2/apps/admin/src/router/index.js", "locator": "第117-156行", "evidence": "beforeEach 检查认证、管理角色、视角与菜单权限。"},
+        {"source": "mingliang-optical/backend/ml-store/src/main/java/com/mingliang/store/controller/FieldPolicyController.java", "locator": "第33-48行", "evidence": "字段策略查询、修改与历史接口均使用 @RequireRole(SYS_ADMIN)。"}
+      ],
+      "kind": "direct",
+      "status": "当前前后端代码确认"
+    },
+    {
+      "id": 22,
+      "fact": "网关将 /api/user、/api/store、/api/inventory、/api/trade、/api/agent 分别路由到对应服务，本地配置使用 8081-8085 服务地址。",
+      "sources": [
+        {"source": "mingliang-optical/backend/ml-gateway/src/main/resources/application.yml", "locator": "第22-52行", "evidence": "routes 配置五类 API 前缀与对应服务。"},
+        {"source": "mingliang-optical/backend/ml-gateway/src/main/resources/application-local.yml", "locator": "第8-19行", "evidence": "ml-user 8081、ml-store 8082、ml-trade 8083、ml-inventory 8084、ml-agent 8085。"}
+      ],
+      "kind": "direct",
+      "status": "当前网关配置确认"
+    },
+    {
+      "id": 23,
+      "fact": "本轮后端 Maven 测试共执行 55 项，失败 0、错误 0、跳过 0。",
+      "sources": [
+        {"source": "本轮 Maven test 命令输出", "locator": "ml-user、ml-store、ml-trade、ml-agent 的 Results 汇总", "evidence": "ml-user 4 项、ml-store 18 项、ml-trade 30 项、ml-agent 3 项，均为 Failures: 0、Errors: 0、Skipped: 0；Reactor 全部 SUCCESS。"}
+      ],
+      "kind": "calculated",
+      "status": "2026-12-10 本轮实际验证",
+      "derivation": "4 + 18 + 30 + 3 = 55；common、gateway、inventory 显示 No tests to run，不计入测试数。"
+    },
+    {
+      "id": 24,
+      "fact": "本轮顾客端、门店端和总部端三个前端应用均完成 Vite 生产构建。",
+      "sources": [
+        {"source": "本轮 npm run build 命令输出", "locator": "@ml/customer、@ml/console、@ml/admin 构建结果", "evidence": "三个应用均退出成功并输出 built；命令最终 exit code 0。构建同时提示部分 chunk 超过 500 kB。"}
+      ],
+      "kind": "direct",
+      "status": "2026-12-10 本轮实际验证"
+    },
+    {
+      "id": 25,
+      "fact": "本轮本地启动网关及五个业务服务，并启动顾客端、门店端、总部端三个前端。",
+      "sources": [
+        {"source": "本轮 start-local.ps1 命令输出", "locator": "启动结果", "evidence": "8080-8085 六个服务均 UP；随后启动 @ml/customer、@ml/console、@ml/admin。"}
+      ],
+      "kind": "direct",
+      "status": "2026-12-10 本轮实际验证"
+    },
+    {
+      "id": 26,
+      "fact": "本轮自动访问并截取 13 个核心页面，浏览器脚本错误记录为空。",
+      "sources": [
+        {"source": "明亮眼镜答辩PPT/capture-pages.mjs 本轮输出", "locator": "控制台结果", "evidence": "{\"screenshots\":13,\"errors\":[]}。"},
+        {"source": "明亮眼镜答辩PPT/runtime-pages.json", "locator": "records 与 errors", "evidence": "records 保存 13 个页面及截图路径，errors 为空。"}
+      ],
+      "kind": "direct",
+      "status": "2026-12-10 本轮实际验证，不代表完整业务测试覆盖"
+    },
+    {
+      "id": 27,
+      "fact": "总部端门店管理页当前展示中华城店、SM广场店、集美万达店三家演示门店。",
+      "sources": [
+        {"source": "明亮眼镜答辩PPT/screenshots/总部端-门店管理.png", "locator": "门店列表", "evidence": "列表显示三家门店及地址、电话、营业时间、状态。"}
+      ],
+      "kind": "direct",
+      "status": "当前运行界面中的演示数据，不代表真实经营规模"
+    },
+    {
+      "id": 28,
+      "fact": "项目设计目标是把顾客服务、门店作业与总部运营连接到同一验光配镜业务链路。",
+      "sources": [
+        {"source": "mingliang-optical/frontend-v2 三端 router/index.js", "locator": "三端 routes", "evidence": "顾客端提供预约、报告、选购与订单；门店端提供验光、复核、加工、订单与库存；总部端提供门店、会员、营收与权限管理。"},
+        {"source": "mingliang-optical/backend/pom.xml", "locator": "description", "evidence": "连锁眼镜门店验光配镜管理系统。"}
+      ],
+      "kind": "inferred",
+      "status": "基于当前功能边界归纳的设计目标",
+      "derivation": "三类前端分别对应顾客、门店与总部，后端共享会员、门店、验光、订单、库存与加工数据对象，因此可归纳为同一业务链路；不据此推断实际运营成效。"
+    }
+    ,
+    {
+      "id": 29,
+      "fact": "本地启动配置检查并使用默认 127.0.0.1:3306 的 MySQL 数据服务。",
+      "sources": [
+        {"source": "mingliang-optical/start-local.ps1", "locator": "第1-5、33-38行", "evidence": "注释说明本机 MySQL 默认 127.0.0.1:3306；脚本通过 Test-NetConnection 检查 3306 端口。"}
+      ],
+      "kind": "direct",
+      "status": "当前本地启动配置确认"
+    }
+  ],
+  "gaps": [
+    "用户明确说明既有文档已过期，本稿未读取 docs、thesis、README 等文档，仅采用当前代码、配置、运行界面与本轮验证结果。",
+    "未提供真实用户调研、生产经营数据或实际应用成效，页面中的门店、订单与营收均只作为演示界面证据。",
+    "未提供答辩人、学号、专业班级与指导教师信息，封面不擅自填写。",
+    "13 个页面的自动访问不等于完整功能测试或性能测试。"
+  ]
+}

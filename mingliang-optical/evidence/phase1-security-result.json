@@ -1,0 +1,74 @@
+{
+  "time": "2026-12-15T14:11:53.200Z",
+  "base": "http://127.0.0.1:8080/api",
+  "total": 13,
+  "passed": 13,
+  "failed": 0,
+  "results": [
+    {
+      "name": "匿名访问验光师列表被拒绝",
+      "pass": true,
+      "detail": "HTTP 401 / code 401 未登录或登录已失效"
+    },
+    {
+      "name": "顾客访问验光师列表被禁止",
+      "pass": true,
+      "detail": "HTTP 200 / code 403 无权限执行该操作"
+    },
+    {
+      "name": "店长可访问验光师列表",
+      "pass": true,
+      "detail": "HTTP 200"
+    },
+    {
+      "name": "验光师手机号已脱敏",
+      "pass": true,
+      "detail": "139****0001, 139****0002"
+    },
+    {
+      "name": "验光师证件号已脱敏",
+      "pass": true,
+      "detail": "YS-2****0234, YS-2****8765"
+    },
+    {
+      "name": "店长查看会员列表时手机号已脱敏",
+      "pass": true,
+      "detail": "150****4939, 138****8014"
+    },
+    {
+      "name": "顾客不能查会员列表",
+      "pass": true,
+      "detail": "HTTP 200 / code 403 无权限执行该操作"
+    },
+    {
+      "name": "顾客可查看本人完整手机号",
+      "pass": true,
+      "detail": "13800138001"
+    },
+    {
+      "name": "point_log 存在业务唯一索引",
+      "pass": true,
+      "detail": "uk_member_biz"
+    },
+    {
+      "name": "point_log 无重复业务号",
+      "pass": true,
+      "detail": "重复组=0"
+    },
+    {
+      "name": "审计记录包含真实操作人",
+      "pass": true,
+      "detail": "username=sales01"
+    },
+    {
+      "name": "审计记录包含请求 IP",
+      "pass": true,
+      "detail": "127.0.0.1"
+    },
+    {
+      "name": "审计记录包含 traceId",
+      "pass": true,
+      "detail": "f6ece6bec0174263"
+    }
+  ]
+}

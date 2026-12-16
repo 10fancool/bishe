@@ -1,0 +1,502 @@
+{
+  "started": "2026-12-15T08:09:27.321Z",
+  "environment": "loopback synthetic only",
+  "gateway": "127.0.0.1:18100",
+  "mysql": "127.0.0.1:33759",
+  "schema": [
+    50,
+    51,
+    52
+  ],
+  "vus": 50,
+  "users": 50,
+  "node": "v24.21.0",
+  "k6": "k6.exe v1.0.0 (commit/41b4984b75, go1.24.2, windows/amd64)",
+  "k6Sha256": "f73f032a1b9db71a35ddcf4181f9a71752919f1e4518b400e7103b943a134499",
+  "jarSha256": {
+    "gateway": "960b48758cc01880718a8377a00e22d7c33c092b7e8280d4b86d24208a4c4f52",
+    "user": "6fa8725fa9a4b21d8d862117704a66d2e2ec9bf419a6d99b1e915d361a8ebe36",
+    "store": "1fb910176e4c5722da52c8cc1774cd597d5ad3fdbc2f3a6ff46077c9eeefe200",
+    "trade": "1ef06c4d1cfecb6154f00ea30c29e61b7536613b7c83cf22b015cee31c56a35d",
+    "inventory": "b0337a1098d824cbfe371cd7bb140922bab2bef4f4cd9a7386556be1063a4bb8",
+    "agent": "0dd2650bc03840a01d22f4b551041f4256e9d17434ffdc598c6e9a7f6f50f0d5"
+  },
+  "profileSha256": "b424f1175bbe682a2553906216f8e872177b58225eee056d6e577d0cefcd952c",
+  "endpoints": {
+    "products": "/trade/public/products?storeId=1&page=1&size=12",
+    "stock": "/inventory/public/stock-states",
+    "orders": "/trade/orders",
+    "slots": "/store/appointments"
+  },
+  "scenarios": {
+    "products": {
+      "requests": 500,
+      "peakInFlight": 50,
+      "activeMs": 2942,
+      "p95Ms": 394.016,
+      "tps": 169.952,
+      "successTps": 169.952,
+      "success": 500,
+      "rejected": 0,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 0,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 500
+      }
+    },
+    "stock": {
+      "requests": 500,
+      "peakInFlight": 50,
+      "activeMs": 599,
+      "p95Ms": 101.873,
+      "tps": 834.725,
+      "successTps": 834.725,
+      "success": 500,
+      "rejected": 0,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 0,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 500
+      }
+    },
+    "orders": {
+      "requests": 250,
+      "peakInFlight": 50,
+      "activeMs": 2996,
+      "p95Ms": 722.036,
+      "tps": 83.445,
+      "successTps": 33.378,
+      "success": 100,
+      "rejected": 150,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 60,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 100,
+        "200/409/soldOut": 150
+      }
+    },
+    "slots": {
+      "requests": 250,
+      "peakInFlight": 50,
+      "activeMs": 1241,
+      "p95Ms": 291.999,
+      "tps": 201.45,
+      "successTps": 40.29,
+      "success": 50,
+      "rejected": 200,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 80,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 50,
+        "200/500/full": 200
+      }
+    }
+  },
+  "rounds": [
+    {
+      "kind": "products",
+      "wave": 1,
+      "requests": 500,
+      "peakInFlight": 50,
+      "activeMs": 2942,
+      "p95Ms": 394.016,
+      "tps": 169.952,
+      "successTps": 169.952,
+      "success": 500,
+      "rejected": 0,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 0,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 500
+      },
+      "db": null
+    },
+    {
+      "kind": "stock",
+      "wave": 1,
+      "requests": 500,
+      "peakInFlight": 50,
+      "activeMs": 599,
+      "p95Ms": 101.873,
+      "tps": 834.725,
+      "successTps": 834.725,
+      "success": 500,
+      "rejected": 0,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 0,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 500
+      },
+      "db": null
+    },
+    {
+      "kind": "orders",
+      "wave": 1,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 765,
+      "p95Ms": 754.175,
+      "tps": 65.359,
+      "successTps": 26.144,
+      "success": 20,
+      "rejected": 30,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 60,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 20,
+        "200/409/soldOut": 30
+      },
+      "db": {
+        "limit": 20,
+        "total": 20,
+        "occupied": 20,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "reserved": 20,
+        "lockLogs": 20,
+        "itemRows": 20,
+        "orderRequests": 20
+      }
+    },
+    {
+      "kind": "orders",
+      "wave": 2,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 596,
+      "p95Ms": 588.994,
+      "tps": 83.893,
+      "successTps": 33.557,
+      "success": 20,
+      "rejected": 30,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 60,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 20,
+        "200/409/soldOut": 30
+      },
+      "db": {
+        "limit": 20,
+        "total": 20,
+        "occupied": 20,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "reserved": 20,
+        "lockLogs": 20,
+        "itemRows": 20,
+        "orderRequests": 20
+      }
+    },
+    {
+      "kind": "orders",
+      "wave": 3,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 551,
+      "p95Ms": 535.417,
+      "tps": 90.744,
+      "successTps": 36.298,
+      "success": 20,
+      "rejected": 30,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 60,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 20,
+        "200/409/soldOut": 30
+      },
+      "db": {
+        "limit": 20,
+        "total": 20,
+        "occupied": 20,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "reserved": 20,
+        "lockLogs": 20,
+        "itemRows": 20,
+        "orderRequests": 20
+      }
+    },
+    {
+      "kind": "orders",
+      "wave": 4,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 589,
+      "p95Ms": 585.131,
+      "tps": 84.89,
+      "successTps": 33.956,
+      "success": 20,
+      "rejected": 30,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 60,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 20,
+        "200/409/soldOut": 30
+      },
+      "db": {
+        "limit": 20,
+        "total": 20,
+        "occupied": 20,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "reserved": 20,
+        "lockLogs": 20,
+        "itemRows": 20,
+        "orderRequests": 20
+      }
+    },
+    {
+      "kind": "orders",
+      "wave": 5,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 495,
+      "p95Ms": 467.464,
+      "tps": 101.01,
+      "successTps": 40.404,
+      "success": 20,
+      "rejected": 30,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 60,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 20,
+        "200/409/soldOut": 30
+      },
+      "db": {
+        "limit": 20,
+        "total": 20,
+        "occupied": 20,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "reserved": 20,
+        "lockLogs": 20,
+        "itemRows": 20,
+        "orderRequests": 20
+      }
+    },
+    {
+      "kind": "slots",
+      "wave": 1,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 302,
+      "p95Ms": 297.575,
+      "tps": 165.563,
+      "successTps": 33.113,
+      "success": 10,
+      "rejected": 40,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 80,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 10,
+        "200/500/full": 40
+      },
+      "db": {
+        "limit": 10,
+        "total": 10,
+        "occupied": 10,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "appointments": 10,
+        "uniqueActiveMembers": 10
+      }
+    },
+    {
+      "kind": "slots",
+      "wave": 2,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 257,
+      "p95Ms": 249.81,
+      "tps": 194.553,
+      "successTps": 38.911,
+      "success": 10,
+      "rejected": 40,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 80,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 10,
+        "200/500/full": 40
+      },
+      "db": {
+        "limit": 10,
+        "total": 10,
+        "occupied": 10,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "appointments": 10,
+        "uniqueActiveMembers": 10
+      }
+    },
+    {
+      "kind": "slots",
+      "wave": 3,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 239,
+      "p95Ms": 230.658,
+      "tps": 209.205,
+      "successTps": 41.841,
+      "success": 10,
+      "rejected": 40,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 80,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 10,
+        "200/500/full": 40
+      },
+      "db": {
+        "limit": 10,
+        "total": 10,
+        "occupied": 10,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "appointments": 10,
+        "uniqueActiveMembers": 10
+      }
+    },
+    {
+      "kind": "slots",
+      "wave": 4,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 250,
+      "p95Ms": 240.235,
+      "tps": 200,
+      "successTps": 40,
+      "success": 10,
+      "rejected": 40,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 80,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 10,
+        "200/500/full": 40
+      },
+      "db": {
+        "limit": 10,
+        "total": 10,
+        "occupied": 10,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "appointments": 10,
+        "uniqueActiveMembers": 10
+      }
+    },
+    {
+      "kind": "slots",
+      "wave": 5,
+      "requests": 50,
+      "peakInFlight": 50,
+      "activeMs": 193,
+      "p95Ms": 188.37,
+      "tps": 259.067,
+      "successTps": 51.813,
+      "success": 10,
+      "rejected": 40,
+      "unexpected": 0,
+      "errorPct": 0,
+      "nonSuccessPct": 80,
+      "httpErrorPct": 0,
+      "codes": {
+        "200/0/ok": 10,
+        "200/500/full": 40
+      },
+      "db": {
+        "limit": 10,
+        "total": 10,
+        "occupied": 10,
+        "remaining": 0,
+        "matched": true,
+        "over": 0,
+        "pass": true,
+        "appointments": 10,
+        "uniqueActiveMembers": 10
+      }
+    }
+  ],
+  "seedImages": [
+    {
+      "path": "/api/trade/images/frame-titanium.jpg",
+      "status": 200,
+      "bytes": 24830,
+      "ok": true
+    },
+    {
+      "path": "/api/trade/images/frame-tr90.jpg",
+      "status": 200,
+      "bytes": 210442,
+      "ok": true
+    },
+    {
+      "path": "/api/trade/images/lens-essilor.jpg",
+      "status": 200,
+      "bytes": 379022,
+      "ok": true
+    },
+    {
+      "path": "/api/trade/images/lens-zeiss.jpg",
+      "status": 200,
+      "bytes": 24546,
+      "ok": true
+    },
+    {
+      "path": "/api/trade/images/lens-mingyue.jpg",
+      "status": 200,
+      "bytes": 29278,
+      "ok": true
+    }
+  ],
+  "end": "2026-12-15T08:09:58.020Z",
+  "oversold": 0,
+  "overbooked": 0,
+  "pass": true,
+  "csvSha256": "df0bd9def84ee79e8f4e909582dfd7faaceaca0e163a26ef54dc6bc7875967c5"
+}

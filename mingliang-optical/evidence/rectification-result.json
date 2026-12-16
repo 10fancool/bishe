@@ -1,0 +1,67 @@
+{
+  "time": "2026-12-10T11:48:03.866Z",
+  "total": 12,
+  "failed": 1,
+  "results": [
+    {
+      "name": "网关闭环生成 Trace ID",
+      "pass": true,
+      "detail": "0cfd670f78bb4898, 0cfd670f78bb4898"
+    },
+    {
+      "name": "顾客历次验光记录",
+      "pass": true,
+      "detail": "8 条"
+    },
+    {
+      "name": "跨店处方访问边界",
+      "pass": true,
+      "detail": "无权操作其他门店的数据"
+    },
+    {
+      "name": "顾客签发跨店调阅码",
+      "pass": true,
+      "detail": "3CK4DVUVPW"
+    },
+    {
+      "name": "他店员工凭码限时只读调阅",
+      "pass": true,
+      "detail": "RX20261206498750"
+    },
+    {
+      "name": "授权后订单服务可读取同一处方",
+      "pass": true,
+      "detail": "FULL"
+    },
+    {
+      "name": "跨店调阅审计包含 IP 与 Trace ID",
+      "pass": true,
+      "detail": "IP=127.0.0.1 Trace=6a8bcb808901438b"
+    },
+    {
+      "name": "他店待审核订单绑定已授权处方",
+      "pass": true,
+      "detail": "MO20261116965083"
+    },
+    {
+      "name": "绑方写入订单事件并展示处方号",
+      "pass": true,
+      "detail": "RX20261206498750"
+    },
+    {
+      "name": "门店库存返回预警阈值",
+      "pass": true,
+      "detail": "21 行"
+    },
+    {
+      "name": "订单返回会员名和门店名",
+      "pass": true,
+      "detail": "测试账号 / 明亮视光 · 中华城店"
+    },
+    {
+      "name": "五个初始商品实图可访问",
+      "pass": false,
+      "detail": "15 个商品"
+    }
+  ]
+}

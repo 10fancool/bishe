@@ -1,0 +1,72 @@
+server:
+  port: 8083
+
+spring:
+  application:
+    name: ml-trade
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+    openfeign:
+      sentinel:
+        enabled: true
+      client:
+        config:
+          default:
+            connect-timeout: 3000
+            read-timeout: 5000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/ml_trade?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root123456}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+ml:
+  internal-token: ${ML_INTERNAL_TOKEN:mingliang-internal-dev-token-change-me}
+  upload-dir: ${UPLOAD_DIR:uploads}
+  jwt:
+    secret: ${JWT_SECRET:mingliang-optical-jwt-secret-key-change-me-2026}
+  audit:
+    # 审计严格模式：true 时普通审计上报失败也阻断（关键操作始终走 reportRequired）
+    strict: ${ML_AUDIT_STRICT:false}
+  order:
+    # 超过这个分钟数仍未支付 → 自动取消并释放库存
+    timeout-minutes: ${ORDER_TIMEOUT_MINUTES:30}
+    # 回收任务执行间隔（毫秒）
+    recycle-interval-ms: ${ORDER_RECYCLE_INTERVAL_MS:300000}
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%X{traceId}] %-5level %logger{36} - %msg%n"
+  level:
+    com.mingliang: INFO
+    # 需要排查 SQL 时，用 --spring.profiles.active=local,debug 或临时改为 DEBUG，
+    # 但 DEBUG 会把手机号、验光参数等敏感值写进日志，禁止在演示/答辩环境开启。
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

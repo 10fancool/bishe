@@ -1,0 +1,234 @@
+/* =========================================================
+   明亮视光 · 设计令牌（2026-12 视觉基线，参照 Apple HIG）
+   原则：层级靠留白与字重，不靠装饰；颜色只表达状态与主行动；
+   数字等宽对齐；控件与内容分层，主操作唯一且动词开头。
+   ========================================================= */
+
+:root {
+  /* 底色与表面（分组背景语义：primary / secondary / tertiary） */
+  --ml-bg: #f5f6f8;
+  --ml-surface: #ffffff;
+  --ml-surface-2: #f7f8fa;
+  --ml-line: #e7e9ee;
+  --ml-line-strong: #d4d8e0;
+
+  /* 文字层级 */
+  --ml-ink: #14161a;
+  --ml-ink-2: #4b5563;
+  --ml-ink-3: #8b93a1;
+  --ml-ink-4: #aab2bd;
+  --ml-ink-inverse: #ffffff;
+
+  /* 品牌：墨绿主色，只用于主行动与选中态 */
+  --ml-brand: #0f766e;
+  --ml-brand-hover: #0d6b66;
+  --ml-brand-active: #0b5e59;
+  --ml-brand-soft: #e8f4f1;
+  --ml-brand-line: #a5d5cd;
+
+  /* 语义色：状态专用，永不单独靠颜色表达信息 */
+  --ml-success: #15803d;
+  --ml-success-soft: #e9f5ec;
+  --ml-warning: #b45309;
+  --ml-warning-soft: #fdf3e3;
+  --ml-danger: #b91c1c;
+  --ml-danger-soft: #fdeaea;
+  --ml-info: #1d4ed8;
+  --ml-info-soft: #e9eefc;
+
+  /* 圆角 */
+  --ml-radius-sm: 6px;
+  --ml-radius: 10px;
+  --ml-radius-lg: 14px;
+  --ml-radius-pill: 999px;
+
+  /* 阴影：轻两级；悬停只是"抬起"，不是"发光" */
+  --ml-shadow-1: 0 1px 2px rgba(16, 24, 40, 0.04);
+  --ml-shadow-2: 0 8px 24px rgba(16, 24, 40, 0.07);
+
+  /* 间距基准 */
+  --ml-gap-1: 4px;
+  --ml-gap-2: 8px;
+  --ml-gap-3: 12px;
+  --ml-gap-4: 16px;
+  --ml-gap-5: 24px;
+  --ml-gap-6: 32px;
+
+  /* 字号与字距：大标题负字距，正文正常 */
+  --ml-fs-xs: 12px;
+  --ml-fs-sm: 13px;
+  --ml-fs-base: 14px;
+  --ml-fs-lg: 16px;
+  --ml-fs-xl: 20px;
+  --ml-fs-2xl: 26px;
+  --ml-tracking-title: -0.02em;
+  --ml-tracking-eyebrow: 0.08em;
+
+  --ml-font: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC",
+    "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+  --ml-font-num: ui-monospace, "SF Mono", Menlo, Consolas, monospace;
+
+  /* 动效：快而克制的缓动，交互反馈统一走这里 */
+  --ml-fast: 0.15s;
+  --ml-mid: 0.25s;
+  --ml-ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+
+  /* 控件尺寸：桌面 36px 常规、44px 主按钮（HIG 命中目标） */
+  --ml-ctrl: 36px;
+  --ml-ctrl-lg: 44px;
+
+  /* 导航层玻璃材质（对应 HIG 的导航浮层） */
+  --ml-glass: rgba(255, 255, 255, 0.82);
+  --ml-blur: saturate(1.8) blur(16px);
+
+  /* 焦点可见性 */
+  --ml-focus-ring: 0 0 0 3px rgba(15, 118, 110, 0.16);
+}
+
+/* ---------- 顾客端：更松、更圆 ---------- */
+.ml-scope-customer {
+  --ml-radius: 14px;
+  --ml-radius-lg: 18px;
+  --ml-gap-4: 20px;
+  --ml-gap-5: 32px;
+  --ml-bg: #f4f7f6;
+}
+
+/* ---------- 店铺端：紧凑、高密度 ---------- */
+.ml-scope-console {
+  --ml-radius: 8px;
+  --ml-radius-lg: 12px;
+  --ml-gap-4: 12px;
+  --ml-gap-5: 18px;
+  --ml-bg: #f4f5f7;
+}
+
+/* ---------- 管理端：中等 ---------- */
+.ml-scope-admin {
+  --ml-radius: 10px;
+  --ml-radius-lg: 14px;
+  --ml-bg: #f6f6f8;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#app {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  font-family: var(--ml-font);
+  font-size: var(--ml-fs-base);
+  color: var(--ml-ink);
+  background: var(--ml-bg);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+
+/* 数字统一等宽，表格里对得齐 */
+.ml-num {
+  font-family: var(--ml-font-num);
+  font-variant-numeric: tabular-nums;
+}
+
+/*
+ * 键盘焦点可见性：所有可交互元素统一焦点环。
+ * Element Plus 输入控件内部的 input 要排除：框本身已经有 focus 描边
+ * （.el-input__wrapper.is-focus / .el-select__wrapper.is-focused），
+ * 再给它套一层焦点环，就会在文本框、取镜门店下拉框里多出一个绿色圆角圈
+ * （el-select 内部 input 是 width:100%，尤其明显）。textarea 用自己的 :focus 描边，
+ * 这里同样不再叠加。
+ */
+:where(a, button, input, textarea, select, [tabindex]):not(
+    .el-input__inner,
+    .el-select__input,
+    .el-textarea__inner,
+    .el-select__wrapper
+  ):focus-visible {
+  outline: none;
+  box-shadow: var(--ml-focus-ring);
+  border-radius: var(--ml-radius-sm);
+}
+
+/* =========================================================
+   Element Plus 主题对齐
+   ========================================================= */
+:root {
+  --el-color-primary: #0f766e;
+  --el-color-primary-light-3: #3d938c;
+  --el-color-primary-light-5: #6fb3ad;
+  --el-color-primary-light-7: #a3d0cc;
+  --el-color-primary-light-8: #bcdcd9;
+  --el-color-primary-light-9: #e8f4f1;
+  --el-color-primary-dark-2: #0d6b66;
+  --el-color-success: #15803d;
+  --el-color-warning: #b45309;
+  --el-color-danger: #b91c1c;
+  --el-color-info: #4b5563;
+  --el-border-radius-base: 8px;
+  --el-font-size-base: 14px;
+  --el-text-color-primary: #14161a;
+  --el-text-color-regular: #4b5563;
+  --el-border-color: #e7e9ee;
+  --el-border-color-light: #eef0f3;
+  --el-border-color-lighter: #f2f4f7;
+}
+
+/* 按钮：默认 36px 高；大号（large）44px；按压有反馈 */
+.el-button {
+  height: var(--ml-ctrl);
+  padding: 0 14px;
+  font-weight: 500;
+  transition: background-color var(--ml-fast) var(--ml-ease),
+    border-color var(--ml-fast) var(--ml-ease),
+    color var(--ml-fast) var(--ml-ease),
+    box-shadow var(--ml-fast) var(--ml-ease),
+    transform var(--ml-fast) var(--ml-ease);
+}
+.el-button--large { height: var(--ml-ctrl-lg); padding: 0 22px; font-size: 15px; }
+.el-button:active { transform: scale(0.98); }
+.el-button.is-plain:not(.is-disabled) { background: var(--ml-surface); }
+
+/* 输入控件 */
+.el-input__wrapper, .el-select__wrapper, .el-textarea__inner {
+  transition: box-shadow var(--ml-fast) var(--ml-ease);
+}
+
+/* 表格：发丝分隔线，表头短名词短语 */
+.el-table { --el-table-border-color: var(--ml-line); --el-table-header-bg-color: transparent; }
+.el-table th.el-table__cell { background: transparent; color: var(--ml-ink-3); font-weight: 500; font-size: 12px; letter-spacing: 0.02em; }
+.el-table .el-table__cell { padding: 10px 0; }
+.el-table--border { border: 1px solid var(--ml-line); border-radius: var(--ml-radius); }
+
+/* 弹层：更柔和的阴影 */
+.el-dialog { border-radius: var(--ml-radius-lg); }
+.el-message-box { border-radius: var(--ml-radius-lg); }
+
+/* 通用小工具类 */
+.ml-row { display: flex; align-items: center; gap: var(--ml-gap-2); }
+.ml-col { display: flex; flex-direction: column; gap: var(--ml-gap-2); }
+.ml-spread { display: flex; align-items: center; justify-content: space-between; gap: var(--ml-gap-3); }
+.ml-muted { color: var(--ml-ink-3); }
+.ml-strong { font-weight: 600; }
+.ml-card {
+  background: var(--ml-surface);
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius);
+  box-shadow: var(--ml-shadow-1);
+  padding: var(--ml-gap-4);
+}
+
+/* 窄屏兜底 */
+@media (max-width: 960px) {
+  .el-drawer { max-width: 100vw; }
+  .el-dialog, .el-message-box { max-width: calc(100vw - 24px); }
+  .el-pagination { max-width: 100%; overflow-x: auto; }
+}
+@media (max-width: 1180px) {
+  .ml-hide-narrow { display: none !important; }
+}

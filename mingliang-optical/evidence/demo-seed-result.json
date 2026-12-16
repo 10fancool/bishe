@@ -1,0 +1,128 @@
+{
+  "time": "2026-12-06T09:37:04.301Z",
+  "base": "http://127.0.0.1:8080/api",
+  "date": "2026-12-06",
+  "steps": [
+    {
+      "name": "登录演示账号",
+      "ok": true,
+      "detail": "admin / manager01 / manager02 / opto01 / sales01 / customer01 / customer02"
+    },
+    {
+      "name": "解析会员与门店",
+      "ok": true,
+      "detail": "customer01=1, customer02=2, store1=1, store2=2"
+    },
+    {
+      "name": "读取验光师",
+      "ok": true,
+      "detail": "1 号店 3 人，2 号店 1 人"
+    },
+    {
+      "name": "批量生成未来 7 天号源",
+      "ok": true,
+      "detail": "门店 1/2，每店前 2 位验光师"
+    },
+    {
+      "name": "顾客在线预约",
+      "ok": true,
+      "detail": "AP20261206134782 2026-12-07 09:00:00"
+    },
+    {
+      "name": "到店核销演示",
+      "ok": true,
+      "detail": "AP20261206983452 -> ARRIVED"
+    },
+    {
+      "name": "customer01 常规验光建档",
+      "ok": true,
+      "detail": "RX20261206498750 风险=NORMAL 复核=NOT_REQUIRED"
+    },
+    {
+      "name": "customer02 高风险验光建档",
+      "ok": true,
+      "detail": "RX20261206971345 风险=HIGH 复核=PENDING"
+    },
+    {
+      "name": "高风险处方进入复核队列",
+      "ok": true,
+      "detail": "riskLevel=HIGH reason=高度近视（等效球镜 ≤ -6.00D）"
+    },
+    {
+      "name": "店长复核高风险处方",
+      "ok": true,
+      "detail": "#39 -> APPROVED"
+    },
+    {
+      "name": "读取商品",
+      "ok": true,
+      "detail": "镜架 暴龙 BJ1234 纯钛全框/52□18-145，镜片 依视路 钻晶A4 1.60 防蓝光/-3.50/-1.25"
+    },
+    {
+      "name": "创建订单 A（待取镜演示）",
+      "ok": true,
+      "detail": "MO20261206178967"
+    },
+    {
+      "name": "创建订单 B（已取镜演示）",
+      "ok": true,
+      "detail": "MO20261206311551"
+    },
+    {
+      "name": "创建订单 C（待支付演示）",
+      "ok": true,
+      "detail": "MO20261206903517"
+    },
+    {
+      "name": "订单 A 支付并推进加工",
+      "ok": true,
+      "detail": "PENDING_PICKUP 取镜码=A45UPJ"
+    },
+    {
+      "name": "订单 A 到达待取镜",
+      "ok": true,
+      "detail": "实际 PENDING_PICKUP"
+    },
+    {
+      "name": "订单 B 支付并推进加工",
+      "ok": true,
+      "detail": "PENDING_PICKUP 取镜码=ECSJ6D"
+    },
+    {
+      "name": "订单 B 取镜核销",
+      "ok": true,
+      "detail": "FINISHED pickupTime=2026-12-06 17:37:10"
+    },
+    {
+      "name": "订单 C 状态",
+      "ok": true,
+      "detail": "PENDING_PAY（演示顾客端\"去支付\"按钮）"
+    },
+    {
+      "name": "库存抽查",
+      "ok": true,
+      "detail": "SKU 52□18-145 qty=10 locked=2 available=8"
+    },
+    {
+      "name": "营收报表抽查",
+      "ok": true,
+      "detail": "指标字段=scope,dateFrom,dateTo,total,daily,stores 营收=(见接口返回)"
+    }
+  ],
+  "failures": [],
+  "demo": {
+    "storeId": 1,
+    "memberIds": [
+      1,
+      2
+    ],
+    "normalExamId": 38,
+    "highRiskExamId": 39,
+    "orders": {
+      "pendingPickup": "MO20261206178967",
+      "finished": "MO20261206311551",
+      "pendingPay": "MO20261206903517"
+    },
+    "pickupCode": "A45UPJ"
+  }
+}

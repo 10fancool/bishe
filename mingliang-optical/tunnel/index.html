@@ -1,0 +1,161 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>明亮视光 · 公网演示入口</title>
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='15' fill='%23123a34'/%3E%3Ccircle cx='24' cy='33' r='10' fill='none' stroke='white' stroke-width='4'/%3E%3Ccircle cx='42' cy='33' r='10' fill='none' stroke='white' stroke-width='4'/%3E%3C/svg%3E">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    :root { --ink:#17211f; --muted:#6b7b77; --line:#e2e8e5; --teal:#0f766e; --deep:#102622; }
+    body {
+      min-height: 100vh; padding: 40px 20px;
+      color: var(--ink);
+      font-family: "Inter", -apple-system, BlinkMacSystemFont, "PingFang SC", "Microsoft YaHei", sans-serif;
+      background:
+        linear-gradient(rgba(15,118,110,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(15,118,110,.035) 1px, transparent 1px),
+        #f4f6f5;
+      background-size: 32px 32px;
+      display: flex; justify-content: center; align-items: flex-start;
+    }
+    .wrap { width: min(1000px, 100%); }
+    header {
+      position: relative; overflow: hidden;
+      padding: 30px 32px; border-radius: 18px; color: #fff;
+      background: var(--deep);
+      box-shadow: 0 30px 70px -50px rgba(16,38,34,.6);
+    }
+    header::after {
+      content: ""; position: absolute; right: -110px; top: -140px; width: 360px; height: 360px;
+      border-radius: 50%; border: 1px solid rgba(255,255,255,.09);
+      box-shadow: 0 0 0 48px rgba(255,255,255,.025), 0 0 0 96px rgba(255,255,255,.016);
+    }
+    .brand { display: flex; align-items: center; gap: 12px; position: relative; }
+    .logo {
+      width: 42px; height: 42px; border-radius: 11px; display: grid; place-items: center;
+      background: var(--teal); font-weight: 700; letter-spacing: .5px; flex: none;
+    }
+    .brand h1 { font-size: 19px; font-weight: 650; letter-spacing: .2px; line-height: 1.4; }
+    .brand p { font-size: 12.5px; color: rgba(255,255,255,.62); margin-top: 3px; }
+    .badge {
+      position: relative; display: inline-flex; align-items: center; gap: 7px;
+      margin-top: 20px; padding: 6px 12px; border-radius: 999px;
+      font-size: 12.5px; color: #bff3e8; background: rgba(15,118,110,.28);
+      border: 1px solid rgba(94,234,212,.25);
+    }
+    .dot { width: 7px; height: 7px; border-radius: 50%; background: #34d399; box-shadow: 0 0 0 3px rgba(52,211,153,.18); }
+    .dot.off { background: #f87171; box-shadow: 0 0 0 3px rgba(248,113,113,.18); }
+    header .hint { position: relative; margin-top: 14px; font-size: 12.5px; line-height: 1.7; color: rgba(255,255,255,.55); }
+
+    .grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; margin-top: 18px; }
+    .card {
+      display: block; padding: 22px; border-radius: 16px; text-decoration: none; color: inherit;
+      background: #fff; border: 1px solid var(--line);
+      box-shadow: 0 18px 40px -34px rgba(16,38,34,.5);
+      transition: transform .16s ease, box-shadow .16s ease, border-color .16s ease;
+    }
+    .card:hover { transform: translateY(-2px); border-color: #cfe0db; box-shadow: 0 22px 46px -30px rgba(16,38,34,.45); }
+    .card .top { display: flex; align-items: center; justify-content: space-between; }
+    .card h2 { font-size: 16px; font-weight: 650; }
+    .tag { font-size: 11.5px; padding: 3px 9px; border-radius: 999px; background: #eef6f4; color: var(--teal); border: 1px solid #d9ece7; }
+    .card p { margin-top: 9px; font-size: 13px; line-height: 1.65; color: var(--muted); }
+    .accounts { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+    code {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px; padding: 3px 7px; border-radius: 6px;
+      background: #f3f6f5; border: 1px solid #e6ecea; color: #29433e;
+    }
+    .go { margin-top: 16px; font-size: 12.5px; color: var(--teal); display: flex; align-items: center; gap: 6px; }
+    .go span { transition: transform .16s ease; }
+    .card:hover .go span { transform: translateX(3px); }
+    footer { margin-top: 22px; font-size: 12.5px; color: #8a9a96; line-height: 1.9; }
+    footer b { color: #5c6f6a; font-weight: 600; }
+    footer ul { margin: 6px 0 0 18px; }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div class="brand">
+        <div class="logo">ML</div>
+        <div>
+          <h1>明亮视光 · 连锁眼镜门店验光配镜管理平台</h1>
+          <p>公网演示环境 · 内网穿透临时入口，仅供评审与演示试用</p>
+        </div>
+      </div>
+      <div class="badge"><span class="dot" id="dot"></span><span id="status">服务在线</span></div>
+      <div class="hint">
+        三端共用同一个公网域名，接口统一经网关转发，无需额外配置。<br>
+        演示数据请勿当真，请勿上传真实身份信息、证件照片或支付信息。
+      </div>
+    </header>
+
+    <div class="grid">
+      <a class="card" href="/customer/" data-probe="/customer/">
+        <div class="top"><h2>顾客端</h2><span class="tag">CONSUMER</span></div>
+        <p>线上预约 → 到店验光 → 处方复核 → 选品下单 → 支付 → 加工进度 → 取镜，完整顾客链路。</p>
+        <div class="accounts">
+          <code>customer01 / 123456</code>
+          <code>手机号 13800138001</code>
+        </div>
+        <div class="go">进入顾客端 <span>→</span></div>
+      </a>
+
+      <a class="card" href="/console/" data-probe="/console/">
+        <div class="top"><h2>店铺端</h2><span class="tag">STORE</span></div>
+        <p>门店排班号源、验光建档、处方复核、商品与订单、库存预警、加工六工序与取镜核销。三家门店各有一套账号。</p>
+        <div class="accounts">
+          <code>manager01 / 123456</code>
+          <code>manager02 / 123456</code>
+          <code>manager03 / 123456</code>
+          <code>opto01 / 123456</code>
+          <code>sales01 / 123456</code>
+        </div>
+        <div class="go">进入店铺端 <span>→</span></div>
+      </a>
+
+      <a class="card" href="/admin/" data-probe="/admin/">
+        <div class="top"><h2>管理端</h2><span class="tag">ADMIN</span></div>
+        <p>总部视角：门店与人员、角色权限、跨店处方、经营图表、审计链路与系统参数。</p>
+        <div class="accounts">
+          <code>admin / 123456</code>
+          <code>hq01 / 123456</code>
+        </div>
+        <div class="go">进入管理端 <span>→</span></div>
+      </a>
+    </div>
+
+    <footer>
+      <b>使用说明</b>
+      <ul>
+        <li>链接由 <b>Cloudflare 免费临时隧道</b>提供，关机或停掉隧道进程后立即失效；重新启动会换一个新域名。</li>
+        <li>首次打开如果转圈或打不开，等 10~30 秒再刷新，或换用手机流量（4G/5G）试一下。</li>
+        <li>三端登录态互相独立，可以在同一个浏览器里分别登录顾客、店铺、管理三个账号来回演示。</li>
+      </ul>
+    </footer>
+  </div>
+
+  <script>
+    // 页面能打开就说明隧道通了；再顺手探一下三端静态资源，缺了就把状态点亮成红色
+    (async () => {
+      const probes = Array.from(document.querySelectorAll('[data-probe]'));
+      const results = await Promise.all(probes.map(async (el) => {
+        try {
+          const res = await fetch(el.dataset.probe, { method: 'GET', cache: 'no-store' });
+          return res.ok;
+        } catch { return false; }
+      }));
+      const live = results.filter(Boolean).length;
+      const dot = document.getElementById('dot');
+      const status = document.getElementById('status');
+      if (live === probes.length) {
+        status.textContent = '三端在线 · 隧道正常';
+      } else {
+        dot.className = 'dot off';
+        status.textContent = `${live} / ${probes.length} 端可用（未构建的端会 404）`;
+      }
+    })();
+  </script>
+</body>
+</html>

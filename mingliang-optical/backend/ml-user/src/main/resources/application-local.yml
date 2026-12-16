@@ -1,0 +1,19 @@
+# 本地无 Docker/Nacos 时使用：--spring.profiles.active=local
+# 服务发现改为静态实例，其余配置与默认一致
+spring:
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+    discovery:
+      client:
+        simple:
+          instances:
+            ml-store:
+              - uri: http://127.0.0.1:8082
+            ml-trade:
+              - uri: http://127.0.0.1:8083
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/ml_user?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root

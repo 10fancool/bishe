@@ -1,0 +1,42 @@
+# 参考文献检索结果
+
+> 由 ref_search.py 从 Crossref 获取，条目真实存在，DOI 可核验。
+> **使用前请逐条打开 DOI 确认内容与你的课题相关**，不要把不相关的条目硬塞进开题报告。
+
+| # | 年份 | GB/T 7714 条目 | DOI | 检索方向 |
+|---|---|---|---|---|
+| 1 | 2026 | Performance Evaluation of Distributed Transaction Consistency Protocols for Microservice Architectures in Financial Systems—Focusing on 2PC/XA, TCC, and Saga Protocols[J]. Machine Learning Theory and Practice, 2026, 6(1). DOI:10.38007/ml.2026.060109. | 10.38007/ml.2026.060109 | 分布式与跨服务一致性 |
+| 2 | 2026 | Chen J. Distributed Transaction Processing and Consistency Guarantee of E-Commerce Transaction Systems under Cloud-Native Architecture[C]. 2026 5th International Conference on Distributed Computing and Electrical Circuits and Electronics (ICDCECE), 2026. DOI:10.1109/icdcece68961.2026.11645832. | 10.1109/icdcece68961.2026.11645832 | 分布式与跨服务一致性 |
+| 3 | 2023 | Shi X, Nie X, Cao Q. Distributed Transaction Performance and Consistency Enhancements Based on Percolator[C]. 2023 International Conference on Power, Electrical Engineering, Electronics and Control (PEEEC), 2023. DOI:10.1109/peeec60561.2023.00170. | 10.1109/peeec60561.2023.00170 | 分布式与跨服务一致性 |
+| 4 | 2026 | Zuo F, Ning C. Intelligent Chinese Composition Evaluation System Based on Spring Cloud Microservice Architecture[J]. Procedia Computer Science, 2026, 285: 1373-1380. DOI:10.1016/j.procs.2026.07.317. | 10.1016/j.procs.2026.07.317 | 微服务架构与业务系统 |
+| 5 | 2022 | Tangian D, Lumunon E, Sendiang M. Implementation of POLIMDO Academic Information System Webservice Based on Microservice Architecture[C]. Proceedings of the 5th International Conference on Applied Science and Technology on Engineering Science, 2022. DOI:10.5220/0011756400003575. | 10.5220/0011756400003575 | 微服务架构与业务系统 |
+| 6 | 2025 | Jia Y. Design and Implementation of Distributed Archives Management System Based on Microservice Architecture[C]. 2025 4th International Symposium on Computer Applications and Information Technology (ISCAIT), 2025. DOI:10.1109/iscait64916.2025.11010246. | 10.1109/iscait64916.2025.11010246 | 微服务架构与业务系统 |
+| 7 | 2026 | Yu H, Chen H, He X. An Inventory Concurrency Control and Priority Scheduling Algorithm for Laboratory Component Management System[C]. 2026 6th International Symposium on Computer Technology and Information Science (ISCTIS), 2026. DOI:10.1109/isctis70043.2026.11572168. | 10.1109/isctis70043.2026.11572168 | 并发控制与库存超卖 |
+| 8 | 2026 | Ağaç S, Öztürk M S. A New Stock Control Model Proposal for an Inventory System Allowing Internal Audit, Carbon Emissions, and Repair[J]. Sosyoekonomi, 2026, 34(68): 223-246. DOI:10.17233/sosyoekonomi.2026.02.09. | 10.17233/sosyoekonomi.2026.02.09 | 并发控制与库存超卖 |
+| 9 | 2026 | Margam M. Understanding Authentication and Authorization: A Comparative Analysis of Role-Based Access Control (RBAC), Attribute-Based Access Control (ABAC), and Relationship-Based Access Control (ReBAC) Authorization Models[J]. International Journal of Advanced Computer Science and Applications, 2026, 17(2). DOI:10.14569/ijacsa.2026.0170211. | 10.14569/ijacsa.2026.0170211 | 权限模型与数据范围 |
+| 10 | 2023 | Rostami G. Role-based Access Control (RBAC) Authorization in Kubernetes[J]. Journal of ICT Standardization, 2023. DOI:10.13052/jicts2245-800x.1132. | 10.13052/jicts2245-800x.1132 | 权限模型与数据范围 |
+| 11 | 2026 | SECURE HEALTH CARE DATA USING PAILLIER CRYPTOGRAPHY AND LONG SHORT-TERM MEMORY INFUSED ARTIFICIAL NEURAL NETWORK WITH ROLE BASED ACCESS CONTROL FOR ATTACK DETECTION AND AUTHORIZATION[J]. Acta Innovations, 2026, 63(1s). DOI:10.62441/actainnovations.v63i1s.1485. | 10.62441/actainnovations.v63i1s.1485 | 权限模型与数据范围 |
+| 12 | 2023 | Pribadi F A, Firdausi A T, Arhandi P P. Finite State Machine in Chatbot Line E-Commerce Design Using NodeJs MongoDb and Express[J]. Jurnal Informatika Polinema, 2023, 10(1). DOI:10.33795/jip.v10i1.1501. | 10.33795/jip.v10i1.1501 | 订单状态机与业务流程 |
+| 13 | 2022 | Wang Y, Watling R, Qiu J, et al. GSpecPal: Speculation-Centric Finite State Machine Parallelization on GPUs[C]. 2022 IEEE International Parallel and Distributed Processing Symposium (IPDPS), 2022. DOI:10.1109/ipdps53621.2022.00053. | 10.1109/ipdps53621.2022.00053 | 订单状态机与业务流程 |
+| 14 | 2024 | Kang L, Ai X. CPU Instruction Verification Test Sequence Generation Method Based on Finite State Machine[C]. 2024 9th International Conference on Intelligent Computing and Signal Processing (ICSP), 2024. DOI:10.1109/icsp62122.2024.10743479. | 10.1109/icsp62122.2024.10743479 | 订单状态机与业务流程 |
+| 15 | 2023 | Kemchoknatee P, Sunlakaviset P, Khieokhoen N, et al. A Comparison of Autorefraction and Subjective Refraction in an Academic Optometry Clinic[J]. Cureus, 2023. DOI:10.7759/cureus.37448. | 10.7759/cureus.37448 | 视光与眼镜零售信息化 |
+
+## 纯文本（可直接粘贴）
+
+```
+[1] Performance Evaluation of Distributed Transaction Consistency Protocols for Microservice Architectures in Financial Systems—Focusing on 2PC/XA, TCC, and Saga Protocols[J]. Machine Learning Theory and Practice, 2026, 6(1). DOI:10.38007/ml.2026.060109.
+[2] Chen J. Distributed Transaction Processing and Consistency Guarantee of E-Commerce Transaction Systems under Cloud-Native Architecture[C]. 2026 5th International Conference on Distributed Computing and Electrical Circuits and Electronics (ICDCECE), 2026. DOI:10.1109/icdcece68961.2026.11645832.
+[3] Shi X, Nie X, Cao Q. Distributed Transaction Performance and Consistency Enhancements Based on Percolator[C]. 2023 International Conference on Power, Electrical Engineering, Electronics and Control (PEEEC), 2023. DOI:10.1109/peeec60561.2023.00170.
+[4] Zuo F, Ning C. Intelligent Chinese Composition Evaluation System Based on Spring Cloud Microservice Architecture[J]. Procedia Computer Science, 2026, 285: 1373-1380. DOI:10.1016/j.procs.2026.07.317.
+[5] Tangian D, Lumunon E, Sendiang M. Implementation of POLIMDO Academic Information System Webservice Based on Microservice Architecture[C]. Proceedings of the 5th International Conference on Applied Science and Technology on Engineering Science, 2022. DOI:10.5220/0011756400003575.
+[6] Jia Y. Design and Implementation of Distributed Archives Management System Based on Microservice Architecture[C]. 2025 4th International Symposium on Computer Applications and Information Technology (ISCAIT), 2025. DOI:10.1109/iscait64916.2025.11010246.
+[7] Yu H, Chen H, He X. An Inventory Concurrency Control and Priority Scheduling Algorithm for Laboratory Component Management System[C]. 2026 6th International Symposium on Computer Technology and Information Science (ISCTIS), 2026. DOI:10.1109/isctis70043.2026.11572168.
+[8] Ağaç S, Öztürk M S. A New Stock Control Model Proposal for an Inventory System Allowing Internal Audit, Carbon Emissions, and Repair[J]. Sosyoekonomi, 2026, 34(68): 223-246. DOI:10.17233/sosyoekonomi.2026.02.09.
+[9] Margam M. Understanding Authentication and Authorization: A Comparative Analysis of Role-Based Access Control (RBAC), Attribute-Based Access Control (ABAC), and Relationship-Based Access Control (ReBAC) Authorization Models[J]. International Journal of Advanced Computer Science and Applications, 2026, 17(2). DOI:10.14569/ijacsa.2026.0170211.
+[10] Rostami G. Role-based Access Control (RBAC) Authorization in Kubernetes[J]. Journal of ICT Standardization, 2023. DOI:10.13052/jicts2245-800x.1132.
+[11] SECURE HEALTH CARE DATA USING PAILLIER CRYPTOGRAPHY AND LONG SHORT-TERM MEMORY INFUSED ARTIFICIAL NEURAL NETWORK WITH ROLE BASED ACCESS CONTROL FOR ATTACK DETECTION AND AUTHORIZATION[J]. Acta Innovations, 2026, 63(1s). DOI:10.62441/actainnovations.v63i1s.1485.
+[12] Pribadi F A, Firdausi A T, Arhandi P P. Finite State Machine in Chatbot Line E-Commerce Design Using NodeJs MongoDb and Express[J]. Jurnal Informatika Polinema, 2023, 10(1). DOI:10.33795/jip.v10i1.1501.
+[13] Wang Y, Watling R, Qiu J, et al. GSpecPal: Speculation-Centric Finite State Machine Parallelization on GPUs[C]. 2022 IEEE International Parallel and Distributed Processing Symposium (IPDPS), 2022. DOI:10.1109/ipdps53621.2022.00053.
+[14] Kang L, Ai X. CPU Instruction Verification Test Sequence Generation Method Based on Finite State Machine[C]. 2024 9th International Conference on Intelligent Computing and Signal Processing (ICSP), 2024. DOI:10.1109/icsp62122.2024.10743479.
+[15] Kemchoknatee P, Sunlakaviset P, Khieokhoen N, et al. A Comparison of Autorefraction and Subjective Refraction in an Academic Optometry Clinic[J]. Cureus, 2023. DOI:10.7759/cureus.37448.
+```

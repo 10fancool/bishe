@@ -1,0 +1,62 @@
+server:
+  port: 8080
+
+spring:
+  application:
+    name: ml-gateway
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+        register-enabled: true
+    gateway:
+      globalcors:
+        add-to-simple-url-handler-mapping: true
+        cors-configurations:
+          '[/**]':
+            allowedOriginPatterns: "*"
+            allowedMethods: "*"
+            allowedHeaders: "*"
+            allowCredentials: true
+            maxAge: 3600
+      routes:
+        - id: ml-user
+          uri: lb://ml-user
+          predicates:
+            - Path=/api/user/**
+          filters:
+            - StripPrefix=1
+        - id: ml-store
+          uri: lb://ml-store
+          predicates:
+            - Path=/api/store/**
+          filters:
+            - StripPrefix=1
+        - id: ml-inventory
+          uri: lb://ml-inventory
+          predicates:
+            - Path=/api/inventory/**
+          filters:
+            - StripPrefix=1
+        - id: ml-trade
+          uri: lb://ml-trade
+          predicates:
+            - Path=/api/trade/**
+          filters:
+            - StripPrefix=1
+        - id: ml-agent
+          uri: lb://ml-agent
+          predicates:
+            - Path=/api/agent/**
+          filters:
+            - StripPrefix=1
+
+ml:
+  internal-token: ${ML_INTERNAL_TOKEN:mingliang-internal-dev-token-change-me}
+  jwt:
+    # 生产环境必须用环境变量覆盖，且长度 >= 32 字节
+    secret: ${JWT_SECRET:mingliang-optical-jwt-secret-key-change-me-2026}
+
+logging:
+  level:
+    org.springframework.cloud.gateway: INFO

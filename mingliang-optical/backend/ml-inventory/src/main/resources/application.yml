@@ -1,0 +1,56 @@
+server:
+  port: 8084
+
+spring:
+  application:
+    name: ml-inventory
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/ml_inventory?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root123456}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+ml:
+  internal-token: ${ML_INTERNAL_TOKEN:mingliang-internal-dev-token-change-me}
+  jwt:
+    secret: ${JWT_SECRET:mingliang-optical-jwt-secret-key-change-me-2026}
+  inventory:
+    # 孤儿锁判定阈值：必须显著大于交易侧未支付订单超时（默认 30 分钟），
+    # 否则会把正常的待支付占用误释放。
+    lock-timeout-minutes: ${LOCK_TIMEOUT_MINUTES:120}
+    reconcile-interval-ms: ${LOCK_RECONCILE_INTERVAL_MS:600000}
+    reconcile-batch-size: ${LOCK_RECONCILE_BATCH_SIZE:200}
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%X{traceId}] %-5level %logger{36} - %msg%n"
+  level:
+    com.mingliang: INFO
+    # DEBUG 会把库存流水与业务号写进日志，禁止在演示/答辩环境开启。
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

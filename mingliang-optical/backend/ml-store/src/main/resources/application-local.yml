@@ -1,0 +1,17 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+    discovery:
+      client:
+        simple:
+          instances:
+            ml-user:
+              - uri: http://127.0.0.1:8081
+            ml-trade:
+              - uri: http://127.0.0.1:8083
+  datasource:
+    url: jdbc:mysql://127.0.0.1:3306/ml_store?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: root
+    password: root

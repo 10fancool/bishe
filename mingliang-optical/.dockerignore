@@ -1,0 +1,12 @@
+.git
+.gitignore
+.tools
+.idea
+.codex
+.tmp-build
+**/node_modules
+**/dist*
+**/target
+logs
+evidence
+uploads

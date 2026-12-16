@@ -1,0 +1,19 @@
+spring:
+  cloud:
+    nacos:
+      discovery:
+        enabled: false
+    discovery:
+      client:
+        simple:
+          instances:
+            ml-user:
+              - uri: http://127.0.0.1:8081
+            ml-store:
+              - uri: http://127.0.0.1:8082
+            ml-trade:
+              - uri: http://127.0.0.1:8083
+            ml-inventory:
+              - uri: http://127.0.0.1:8084
+            ml-agent:
+              - uri: http://127.0.0.1:8085

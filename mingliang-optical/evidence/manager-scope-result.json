@@ -1,0 +1,62 @@
+{
+  "account": "manager01",
+  "expectedStoreId": 1,
+  "counts": {
+    "stores": 1,
+    "inventoryRows": 21,
+    "orders": 213,
+    "appointments": 8,
+    "reportStores": 1
+  },
+  "checks": [
+    {
+      "name": "门店列表仅本店",
+      "values": [
+        1
+      ]
+    },
+    {
+      "name": "库存仅本店",
+      "values": [
+        1
+      ]
+    },
+    {
+      "name": "订单仅本店",
+      "values": [
+        1
+      ]
+    },
+    {
+      "name": "预约仅本店",
+      "values": [
+        1
+      ]
+    },
+    {
+      "name": "报表仅本店",
+      "values": [
+        1
+      ]
+    },
+    {
+      "name": "日志审计不可见",
+      "values": [
+        403
+      ]
+    },
+    {
+      "name": "本店营业状态可操作",
+      "values": [
+        0
+      ]
+    },
+    {
+      "name": "其他门店状态不可操作",
+      "values": [
+        403
+      ]
+    }
+  ],
+  "pass": true
+}

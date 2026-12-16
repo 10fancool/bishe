@@ -1,0 +1,33 @@
+# ===== 大型工具 / 缓存（不入库）=====
+# .tools 里是下载的 JDK、Maven 安装包、m2 仓库、npm 缓存，且含 token.txt
+.tools/
+.workbuddy/
+.idea-config-backup/
+
+# ===== 代码依赖与构建产物 =====
+**/node_modules/
+**/target/
+**/dist/
+**/.tmp-build/
+**/.tmp-esbuild/
+**/.buildtmp/
+
+# ===== 运行日志 =====
+**/logs/
+**/*.log
+
+# ===== IDE / 编辑器 =====
+**/.idea/
+**/*.iml
+**/.vscode/
+
+# ===== 密钥：只保留 .example 模板 =====
+agent.env
+**/agent.env
+**/.env
+!**/.env.example
+
+# ===== 系统文件 =====
+.DS_Store
+Thumbs.db
+desktop.ini

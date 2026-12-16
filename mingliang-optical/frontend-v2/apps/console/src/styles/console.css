@@ -1,0 +1,220 @@
+/* 店铺端页面级通用样式：面板、筛选条、字段网格、时间轴。
+   页面 SFC 里只写自己独有的布局，避免 6 个页面各复制一套表格外壳。 */
+
+.ml-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ml-gap-4);
+}
+
+.panel {
+  background: var(--ml-surface);
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius-lg);
+  overflow: hidden;
+}
+
+.panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ml-gap-3);
+  flex-wrap: wrap;
+  padding: 10px var(--ml-gap-4);
+  border-bottom: 1px solid var(--ml-line);
+}
+
+.panel-head h2 {
+  margin: 0;
+  font-size: var(--ml-fs-base);
+  font-weight: 500;
+}
+
+.panel-head .sub {
+  font-size: var(--ml-fs-xs);
+  color: var(--ml-ink-3);
+}
+
+.panel-body {
+  padding: var(--ml-gap-4);
+}
+
+/* 表格下方右对齐分页栏：与面板同宽，发丝线分隔 */
+.panel-foot {
+  display: flex;
+  justify-content: flex-end;
+  padding: 10px var(--ml-gap-4);
+  border-top: 1px solid var(--ml-line);
+}
+
+.filters {
+  display: flex;
+  align-items: center;
+  gap: var(--ml-gap-2);
+  flex-wrap: wrap;
+}
+
+.tiles {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--ml-gap-3);
+}
+
+.field-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--ml-gap-3);
+}
+
+.eye-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ml-gap-3);
+}
+
+.eye-card {
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius);
+  padding: var(--ml-gap-3);
+  background: var(--ml-surface-2);
+}
+
+.eye-card h3 {
+  margin: 0 0 var(--ml-gap-2);
+  font-size: var(--ml-fs-sm);
+  font-weight: 500;
+  color: var(--ml-ink-2);
+}
+
+.eye-fields {
+  display: grid;
+  grid-template-columns: repeat(5, minmax(0, 1fr));
+  gap: var(--ml-gap-2);
+}
+
+.tip {
+  margin: 8px 0 0;
+  font-size: var(--ml-fs-xs);
+  color: var(--ml-ink-3);
+  line-height: 1.7;
+}
+
+.inline-error {
+  display: flex;
+  align-items: center;
+  gap: var(--ml-gap-2);
+  font-size: var(--ml-fs-sm);
+  color: var(--ml-danger);
+}
+
+.muted {
+  color: var(--ml-ink-3);
+  font-size: var(--ml-fs-xs);
+}
+
+.kv {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--ml-gap-3);
+  padding: 6px 0;
+  font-size: var(--ml-fs-sm);
+  border-bottom: 1px dashed var(--ml-line);
+}
+
+.kv:last-child {
+  border-bottom: none;
+}
+
+.kv > span {
+  color: var(--ml-ink-3);
+  flex: 0 0 auto;
+}
+
+.kv > strong {
+  font-weight: 500;
+  text-align: right;
+  color: var(--ml-ink);
+}
+
+.detail-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: var(--ml-gap-3);
+}
+
+.timeline {
+  list-style: none;
+  margin: 0;
+  padding: 0 0 0 6px;
+}
+
+.timeline li {
+  position: relative;
+  padding: 0 0 14px 18px;
+  border-left: 1px solid var(--ml-line);
+}
+
+.timeline li:last-child {
+  border-left-color: transparent;
+  padding-bottom: 0;
+}
+
+.timeline .dot {
+  position: absolute;
+  left: -4px;
+  top: 5px;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--ml-brand);
+}
+
+.timeline .body {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+}
+
+.timeline .body strong {
+  font-size: var(--ml-fs-sm);
+  font-weight: 500;
+}
+
+.timeline .meta {
+  font-size: var(--ml-fs-xs);
+  color: var(--ml-ink-3);
+}
+
+.timeline .remark {
+  margin: 2px 0 0;
+  font-size: var(--ml-fs-sm);
+  color: var(--ml-ink-2);
+}
+
+.dlg-hint {
+  margin: 0 0 12px;
+  font-size: var(--ml-fs-sm);
+  color: var(--ml-ink-2);
+  line-height: 1.7;
+}
+
+.section-title {
+  margin: var(--ml-gap-4) 0 var(--ml-gap-2);
+  font-size: var(--ml-fs-base);
+  font-weight: 500;
+}
+
+@media (max-width: 1180px) {
+  .tiles {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .field-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .eye-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

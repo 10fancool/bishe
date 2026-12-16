@@ -1,0 +1,89 @@
+{
+  "started": "2026-12-15T15:30:08.362Z",
+  "environment": "synthetic, 127.0.0.1:33759 / 18100-18105",
+  "schemaChecks": {
+    "target": "isolated 33759",
+    "preflight": "PASS",
+    "v51Gate": "1\t0\t0\t0\t0",
+    "v52Reentry": "0\t1\t0\t0\t0",
+    "legacyKeys": 0
+  },
+  "assets": {
+    "customer": "dfabe2413f47030ec0041170b55de4422a3c6b1a63811a03e9e488c8575419fc",
+    "console": "c56678508dd67906010d961ee2639ac4de7d1801dd1b9824df52b9ccc3a4eff4",
+    "admin": "c5d120ac1cf1d34dfccf73668cfde0dc2976ec37d6a347fb4a028bdf6fb9e2ae"
+  },
+  "widths": [
+    {
+      "path": "/report",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366
+    },
+    {
+      "path": "/report",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    {
+      "path": "/optometry",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366
+    },
+    {
+      "path": "/optometry",
+      "width": 390,
+      "height": 844,
+      "scrollWidth": 390
+    },
+    {
+      "path": "/orders",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366
+    },
+    {
+      "path": "/members",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366
+    },
+    {
+      "path": "/audit",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366
+    },
+    {
+      "path": "/shop",
+      "width": 1366,
+      "height": 768,
+      "scrollWidth": 1366
+    }
+  ],
+  "chrome": "158.0.8127.108",
+  "healthySkuCount": 15,
+  "trends": {
+    "eyes": [
+      "OD",
+      "OS"
+    ],
+    "visiblePoints": 2,
+    "rejectedExcluded": true,
+    "clearedOnSwitch": true
+  },
+  "orderAuditIpAndTrace": true,
+  "outage": {
+    "stopped": "isolated ml-inventory only",
+    "unknown": 15,
+    "shopLabels": 15,
+    "fallbackFactoryLogged": false,
+    "controllerDegradeLogged": true,
+    "degradedLogged": true
+  },
+  "finished": "2026-12-15T15:30:19.263Z",
+  "pageErrors": 0,
+  "pass": true
+}

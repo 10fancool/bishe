@@ -1,0 +1,181 @@
+services:
+  mysql:
+    image: mysql:8.0
+    container_name: ml-mysql
+    restart: unless-stopped
+    environment:
+      MYSQL_ROOT_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
+      TZ: Asia/Shanghai
+    command:
+      - --character-set-server=utf8mb4
+      - --collation-server=utf8mb4_general_ci
+      - --default-time-zone=+08:00
+    ports:
+      - "3306:3306"
+    volumes:
+      - ./database:/database:ro
+      - ./database/docker-init.sh:/docker-entrypoint-initdb.d/00-init.sh:ro
+      - ml-mysql-data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "localhost", "-uroot", "-p${MYSQL_ROOT_PASSWORD:-root123456}"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+
+  nacos:
+    image: nacos/nacos-server:v2.3.2
+    container_name: ml-nacos
+    restart: unless-stopped
+    environment:
+      MODE: standalone
+      NACOS_AUTH_ENABLE: "false"
+      JVM_XMS: 256m
+      JVM_XMX: 512m
+    ports:
+      - "8848:8848"
+      - "9848:9848"
+      - "9849:9849"
+
+  redis:
+    image: redis:7-alpine
+    container_name: ml-redis
+    restart: unless-stopped
+    ports:
+      - "6379:6379"
+    command: ["redis-server", "--appendonly", "yes"]
+
+  ml-user:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        MODULE: ml-user
+    environment: &app-env
+      MYSQL_HOST: mysql
+      MYSQL_PORT: "3306"
+      MYSQL_PASSWORD: ${MYSQL_ROOT_PASSWORD:-root123456}
+      NACOS_ADDR: nacos:8848
+      ML_INTERNAL_TOKEN: ${ML_INTERNAL_TOKEN:-mingliang-internal-dev-token-change-me}
+      JWT_SECRET: ${JWT_SECRET:-mingliang-optical-jwt-secret-key-change-me-2026}
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nacos:
+        condition: service_started
+    ports:
+      - "8081:8081"
+
+  ml-store:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        MODULE: ml-store
+    environment: *app-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nacos:
+        condition: service_started
+    ports:
+      - "8082:8082"
+
+  ml-trade:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        MODULE: ml-trade
+    environment:
+      <<: *app-env
+      UPLOAD_DIR: /app/uploads
+    volumes:
+      - ml-uploads:/app/uploads
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nacos:
+        condition: service_started
+    ports:
+      - "8083:8083"
+
+  ml-inventory:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        MODULE: ml-inventory
+    environment: *app-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nacos:
+        condition: service_started
+    ports:
+      - "8084:8084"
+
+  ml-agent:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        MODULE: ml-agent
+    environment: *app-env
+    depends_on:
+      mysql:
+        condition: service_healthy
+      nacos:
+        condition: service_started
+    ports:
+      - "8085:8085"
+
+  ml-gateway:
+    build:
+      context: ..
+      dockerfile: deploy/backend.Dockerfile
+      args:
+        MODULE: ml-gateway
+    environment: *app-env
+    depends_on:
+      nacos:
+        condition: service_started
+    ports:
+      - "8080:8080"
+
+  web-customer:
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        APP: customer
+    depends_on:
+      - ml-gateway
+    ports:
+      - "5181:80"
+
+  web-console:
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        APP: console
+    depends_on:
+      - ml-gateway
+    ports:
+      - "5182:80"
+
+  web-admin:
+    build:
+      context: ..
+      dockerfile: deploy/frontend.Dockerfile
+      args:
+        APP: admin
+    depends_on:
+      - ml-gateway
+    ports:
+      - "5183:80"
+
+volumes:
+  ml-mysql-data:
+  ml-uploads:

@@ -1,0 +1,65 @@
+server:
+  port: 8085
+
+spring:
+  application:
+    name: ml-agent
+  cloud:
+    nacos:
+      discovery:
+        server-addr: ${NACOS_ADDR:127.0.0.1:8848}
+    openfeign:
+      client:
+        config:
+          default:
+            connect-timeout: 3000
+            read-timeout: 10000
+  datasource:
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    url: jdbc:mysql://${MYSQL_HOST:127.0.0.1}:${MYSQL_PORT:3306}/ml_agent?useUnicode=true&characterEncoding=utf8&serverTimezone=Asia/Shanghai&useSSL=false&allowPublicKeyRetrieval=true
+    username: ${MYSQL_USER:root}
+    password: ${MYSQL_PASSWORD:root123456}
+
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true
+  global-config:
+    db-config:
+      id-type: auto
+
+ml:
+  internal-token: ${ML_INTERNAL_TOKEN:mingliang-internal-dev-token-change-me}
+  jwt:
+    secret: ${JWT_SECRET:mingliang-optical-jwt-secret-key-change-me-2026}
+  agent:
+    # 默认接硅基流动的免费模型（OpenAI 兼容），只需配置 LLM_API_KEY。
+    # 也可换成智谱 glm-4-flash 或本地 Ollama，只改这三个环境变量即可。
+    base-url: ${LLM_BASE_URL:https://api.siliconflow.cn/v1}
+    api-key: ${LLM_API_KEY:}
+    model: ${LLM_MODEL:Qwen/Qwen2.5-7B-Instruct}
+    temperature: 0.3
+    max-steps: 5
+    timeout-seconds: ${LLM_TIMEOUT_SECONDS:60}
+
+logging:
+  pattern:
+    console: "%d{HH:mm:ss.SSS} [%X{traceId}] %-5level %logger{36} - %msg%n"
+  level:
+    com.mingliang: INFO
+    # DEBUG 会把工具参数（可能含会员与处方上下文）写进日志，禁止在演示环境开启。
+
+springdoc:
+  api-docs:
+    path: /v3/api-docs
+  swagger-ui:
+    path: /swagger-ui.html
+knife4j:
+  enable: true
+  setting:
+    language: zh_cn
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info

@@ -1,0 +1,5 @@
+file 'raw/00-intro.webm'
+file 'raw/01-customer.webm'
+file 'raw/02-store.webm'
+file 'raw/03-admin.webm'
+file 'raw/04-outro.webm'

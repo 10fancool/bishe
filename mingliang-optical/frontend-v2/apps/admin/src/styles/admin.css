@@ -1,0 +1,134 @@
+/* 管理端页面通用骨架：三端共用 tokens，页面层只补管理端自己的密度与留白 */
+
+.admin-page {
+  display: flex;
+  flex-direction: column;
+  gap: var(--ml-gap-4);
+  padding-bottom: var(--ml-gap-5);
+}
+
+/* 页面级工具栏：页面标题由 AppShell 顶栏承载，这里只放筛选与动作 */
+.admin-toolbar {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: var(--ml-gap-3);
+  flex-wrap: wrap;
+}
+
+.admin-actions {
+  display: flex;
+  align-items: center;
+  gap: var(--ml-gap-2);
+  flex-wrap: wrap;
+}
+
+.admin-panel {
+  background: var(--ml-surface);
+  border: 1px solid var(--ml-line);
+  border-radius: var(--ml-radius);
+  overflow: hidden;
+}
+
+.admin-panel-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--ml-gap-3);
+  padding: var(--ml-gap-3) var(--ml-gap-4);
+  border-bottom: 1px solid var(--ml-line);
+}
+
+.admin-panel-head h3 {
+  margin: 0;
+  font-size: 15px;
+  font-weight: 600;
+  letter-spacing: var(--ml-tracking-title);
+}
+
+.admin-panel-head .more {
+  font-size: var(--ml-fs-sm);
+  color: var(--ml-ink-3);
+}
+
+.admin-panel-body {
+  padding: var(--ml-gap-4);
+}
+
+.admin-muted {
+  color: var(--ml-ink-3);
+}
+
+.admin-sub {
+  margin-top: 3px;
+  font-size: var(--ml-fs-xs);
+  color: var(--ml-ink-3);
+}
+
+.admin-thumb {
+  width: 44px;
+  height: 44px;
+  border-radius: 8px;
+  object-fit: cover;
+  border: 1px solid var(--ml-line);
+  background: var(--ml-surface-2);
+  display: block;
+}
+
+.admin-thumb-empty {
+  display: grid;
+  place-items: center;
+  font-size: 10px;
+  color: var(--ml-ink-3);
+}
+
+/* 纯 CSS 横向条形图：仓库没有图表库，门店营收对比用它表达 */
+.admin-bar-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.admin-bar-row {
+  display: grid;
+  grid-template-columns: minmax(110px, 150px) minmax(0, 1fr) 94px;
+  align-items: center;
+  gap: var(--ml-gap-3);
+  font-size: var(--ml-fs-sm);
+}
+
+.admin-bar-row .name {
+  color: var(--ml-ink-2);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.admin-bar-track {
+  height: 9px;
+  border-radius: var(--ml-radius-pill);
+  background: var(--ml-surface-2);
+  border: 1px solid var(--ml-line);
+  overflow: hidden;
+}
+
+.admin-bar-fill {
+  height: 100%;
+  border-radius: var(--ml-radius-pill);
+  background: linear-gradient(90deg, var(--ml-brand), #66aaa3);
+  min-width: 3px;
+  transition: width var(--ml-mid) var(--ml-ease);
+}
+
+.admin-bar-row .value {
+  text-align: right;
+  font-family: var(--ml-font-num);
+  font-variant-numeric: tabular-nums;
+  color: var(--ml-ink);
+}
+
+.admin-tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}

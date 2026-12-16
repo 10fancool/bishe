@@ -1,0 +1,18 @@
+{
+  "name": "@ml/composables",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "main": "src/index.js",
+  "exports": {
+    ".": "./src/index.js",
+    "./usePagination.js": "./src/usePagination.js",
+    "./usePermission.js": "./src/usePermission.js",
+    "./usePrescription.js": "./src/usePrescription.js",
+    "./useOrder.js": "./src/useOrder.js",
+    "./useCheckout.js": "./src/useCheckout.js"
+  },
+  "peerDependencies": {
+    "vue": "^3.5.0"
+  }
+}

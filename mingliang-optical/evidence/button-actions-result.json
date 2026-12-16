@@ -1,0 +1,394 @@
+{
+  "time": "2026-12-06T10:22:07.473Z",
+  "base": "http://127.0.0.1:8080/api",
+  "tempMember": 14,
+  "total": 48,
+  "passed": 48,
+  "failed": 0,
+  "results": [
+    {
+      "id": "CON-01",
+      "label": "门店列表查询",
+      "role": "manager",
+      "expect": "200",
+      "ok": true,
+      "detail": "1 家"
+    },
+    {
+      "id": "CON-02",
+      "label": "批量生成号源（店铺端/管理端）",
+      "role": "manager",
+      "expect": "200",
+      "ok": true,
+      "detail": "created=0 skipped=3"
+    },
+    {
+      "id": "CUS-01",
+      "label": "预约（选号源→提交）",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "AP20261206915097"
+    },
+    {
+      "id": "CUS-02",
+      "label": "预约改期",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "slot=81"
+    },
+    {
+      "id": "CON-03",
+      "label": "后台预约列表",
+      "role": "sales",
+      "expect": "200",
+      "ok": true,
+      "detail": "4 条"
+    },
+    {
+      "id": "CUS-03",
+      "label": "取消预约",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "已取消并回补号源"
+    },
+    {
+      "id": "CON-04",
+      "label": "提交验光单（高风险进复核）",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "RX20261206606064 risk=HIGH review=PENDING"
+    },
+    {
+      "id": "CON-05",
+      "label": "保存验光草稿",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "draftId=44 version=1"
+    },
+    {
+      "id": "CON-06",
+      "label": "提交草稿",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "draft #44 → 已提交"
+    },
+    {
+      "id": "CON-07",
+      "label": "丢弃新草稿",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "draft #45"
+    },
+    {
+      "id": "CON-08",
+      "label": "待复核列表",
+      "role": "manager",
+      "expect": "200",
+      "ok": true,
+      "detail": "2 条"
+    },
+    {
+      "id": "CON-09",
+      "label": "通过复核",
+      "role": "manager",
+      "expect": "200",
+      "ok": true,
+      "detail": "#43 → APPROVED"
+    },
+    {
+      "id": "CON-10",
+      "label": "会员历史处方",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "2 条"
+    },
+    {
+      "id": "CON-11",
+      "label": "处方详情",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "CUS-04",
+      "label": "提交订单",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "MO20261206274674"
+    },
+    {
+      "id": "CON-12",
+      "label": "订单列表/分页",
+      "role": "sales",
+      "expect": "200",
+      "ok": true,
+      "detail": "list=209 pageTotal=209"
+    },
+    {
+      "id": "CON-13",
+      "label": "订单详情 + 下一状态",
+      "role": "sales",
+      "expect": "200",
+      "ok": true,
+      "detail": "status=PENDING_AUDIT next=PENDING_PAY/CANCELLED"
+    },
+    {
+      "id": "CON-14",
+      "label": "订单审核：店员无权限、审核岗放行",
+      "role": "manager",
+      "expect": "200",
+      "ok": true,
+      "detail": "店员 403 → 店长审核通过 → 待支付"
+    },
+    {
+      "id": "CON-14b",
+      "label": "订单审核驳回 → 取消并留痕",
+      "role": "manager",
+      "expect": "200",
+      "ok": true,
+      "detail": "CANCELLED + REJECT 记录"
+    },
+    {
+      "id": "CUS-05",
+      "label": "模拟支付",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "status=PENDING_LAB pickupCode=GL4LDC"
+    },
+    {
+      "id": "CON-15",
+      "label": "加工六工序推进",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "labNo=LB20261206966176 status=PENDING_PICKUP"
+    },
+    {
+      "id": "CON-15b",
+      "label": "禁止绕过取镜码直接完成订单",
+      "role": "sales",
+      "expect": "业务拒绝",
+      "ok": true,
+      "detail": "已拒绝：订单完成必须通过取镜核销，不能直接推进为已完成"
+    },
+    {
+      "id": "CON-15c",
+      "label": "取镜码按角色裁剪",
+      "role": "sales/opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "店员可见 GL4LDC，验光师已裁剪"
+    },
+    {
+      "id": "CON-16",
+      "label": "加工单列表/详情",
+      "role": "opto",
+      "expect": "200",
+      "ok": true,
+      "detail": "list=151 nodes=6"
+    },
+    {
+      "id": "CON-17",
+      "label": "取镜核销",
+      "role": "sales",
+      "expect": "200",
+      "ok": true,
+      "detail": "→ FINISHED"
+    },
+    {
+      "id": "CON-18",
+      "label": "越权：店员不能看审计",
+      "role": "sales",
+      "expect": "403",
+      "ok": true,
+      "detail": "403"
+    },
+    {
+      "id": "CUS-06",
+      "label": "会员详情与积分流水",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "points=1 条流水"
+    },
+    {
+      "id": "CUS-07",
+      "label": "优惠券：可领→领取→我的券",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "可领=2 我的=1"
+    },
+    {
+      "id": "CUS-08",
+      "label": "消息中心：列表/已读",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "5 条"
+    },
+    {
+      "id": "CUS-09",
+      "label": "验光报告（本人最近一次）",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "RX20261206389566"
+    },
+    {
+      "id": "CUS-10",
+      "label": "智能体对话（发送按钮）",
+      "role": "customer",
+      "expect": "200",
+      "ok": true,
+      "detail": "steps=1 fallback=-"
+    },
+    {
+      "id": "ADM-01",
+      "label": "新增商品（SPU）",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "spuId=16"
+    },
+    {
+      "id": "ADM-02",
+      "label": "编辑商品",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "ok"
+    },
+    {
+      "id": "ADM-03",
+      "label": "新增规格（SKU）",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "skuId=17"
+    },
+    {
+      "id": "ADM-04",
+      "label": "改价（编辑 SKU）",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "199→209"
+    },
+    {
+      "id": "ADM-05",
+      "label": "商品/规格上下架",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "SKU/SPU 已下架（验收数据）"
+    },
+    {
+      "id": "ADM-06",
+      "label": "商品图片上传",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "/api/trade/images/2930b3f4f5804d46b1598687819dc459.png"
+    },
+    {
+      "id": "ADM-07",
+      "label": "新建/停用券模板",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "templateId=10 已停用"
+    },
+    {
+      "id": "ADM-08",
+      "label": "门店营业状态切换",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "打烊→恢复（已复原）"
+    },
+    {
+      "id": "ADM-09",
+      "label": "门店验光师列表",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "3 人，手机号=139****0001"
+    },
+    {
+      "id": "ADM-10",
+      "label": "会员搜索 + 积分调整（+10/−10）",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "搜索命中=1，积分已复原"
+    },
+    {
+      "id": "ADM-11",
+      "label": "账号列表",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "27 个账号"
+    },
+    {
+      "id": "ADM-12",
+      "label": "临时授权 + 撤销",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "LAB 授权→撤销"
+    },
+    {
+      "id": "ADM-13",
+      "label": "账号启停（启用幂等）",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "已启用（无副作用）"
+    },
+    {
+      "id": "ADM-14",
+      "label": "强制下线（店员重新登录）",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "旧令牌失效，重新登录成功"
+    },
+    {
+      "id": "ADM-15",
+      "label": "审计日志查询",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "20 条"
+    },
+    {
+      "id": "ADM-16",
+      "label": "营收报表 + 门店对比",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "total=[object Object] stores=3"
+    },
+    {
+      "id": "ADM-17",
+      "label": "字段策略读取与保存（原值回写）",
+      "role": "admin",
+      "expect": "200",
+      "ok": true,
+      "detail": "9 条策略，历史 9 条"
+    }
+  ]
+}

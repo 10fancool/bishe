@@ -1,0 +1,15 @@
+<component name="ProjectRunConfigurationManager">
+  <configuration default="false" name="全栈一键启动（local）" type="CompoundRunConfigurationType">
+    <toRun name="UserApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="InventoryApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="StoreApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="TradeApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="AgentApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="GatewayApplication" type="SpringBootApplicationConfigurationType" />
+    <toRun name="npm·顾客端 5181" type="js.build_tools.npm" />
+    <toRun name="npm·店铺端 5182" type="js.build_tools.npm" />
+    <toRun name="npm·管理端 5183" type="js.build_tools.npm" />
+    <toRun name="统一入口 5180" type="NodeJSConfigurationType" />
+    <method v="2" />
+  </configuration>
+</component>

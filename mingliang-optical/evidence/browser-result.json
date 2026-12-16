@@ -1,0 +1,78 @@
+{
+  "time": "2026-12-04T09:11:24.510Z",
+  "total": 14,
+  "failed": 0,
+  "results": [
+    {
+      "name": "顾客端拒绝员工账号且不落登录态",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "顾客首页与商品实图渲染",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "顾客验光历史与 SVG 趋势图渲染",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "顾客端可生成 10 位跨店调阅码",
+      "pass": true,
+      "detail": "Y8C7XVEMST"
+    },
+    {
+      "name": "门店端拒绝顾客账号且不落登录态",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "门店库存表、统计卡与预警设置可见",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "门店侧栏折叠状态持久化",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "订单列表展示会员名与门店名",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "订单详情跨店调阅弹窗可打开",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "总部端拒绝门店账号且不落登录态",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "总部运营看板四个 ECharts 图表渲染",
+      "pass": true,
+      "detail": "4 个"
+    },
+    {
+      "name": "总部双角色默认运营视角",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "总部双角色可切换平台视角",
+      "pass": true,
+      "detail": ""
+    },
+    {
+      "name": "三端无浏览器运行时错误",
+      "pass": true,
+      "detail": ""
+    }
+  ],
+  "runtimeErrors": []
+}

@@ -1,0 +1,274 @@
+{
+  "time": "2026-12-07T06:26:05.937Z",
+  "base": "http://127.0.0.1:8080/api",
+  "date": "2026-12-07",
+  "stores": {
+    "2": {
+      "storeId": 2,
+      "name": "SM广场店",
+      "slots": 0,
+      "appointments": [
+        "AP20261207114070",
+        "AP20261207370898",
+        "AP20261207771371"
+      ],
+      "exams": [
+        {
+          "id": 46,
+          "recordNo": "RX20261207586614",
+          "risk": "NORMAL",
+          "review": "NOT_REQUIRED"
+        },
+        {
+          "id": 47,
+          "recordNo": "RX20261207529747",
+          "risk": "HIGH",
+          "review": "APPROVED"
+        },
+        {
+          "id": 60,
+          "recordNo": "RX20261207629925",
+          "risk": "NORMAL",
+          "review": "NOT_REQUIRED"
+        }
+      ],
+      "orders": [
+        {
+          "orderNo": "MO20261207698071",
+          "status": "PENDING_AUDIT"
+        },
+        {
+          "orderNo": "MO20261207784626",
+          "status": "FINISHED"
+        },
+        {
+          "orderNo": "MO20261207267313",
+          "status": "FINISHED"
+        },
+        {
+          "orderNo": "MO20261207895859",
+          "status": "PENDING_PAY"
+        },
+        {
+          "orderNo": "MO20261207820618",
+          "status": "PENDING_AUDIT"
+        }
+      ]
+    },
+    "3": {
+      "storeId": 3,
+      "name": "集美万达店",
+      "slots": 0,
+      "appointments": [
+        "AP20261207498281",
+        "AP20261207181468",
+        "AP20261207974984"
+      ],
+      "exams": [
+        {
+          "id": 48,
+          "recordNo": "RX20261207828433",
+          "risk": "HIGH",
+          "review": "APPROVED"
+        },
+        {
+          "id": 62,
+          "recordNo": "RX20261207224872",
+          "risk": "NORMAL",
+          "review": "NOT_REQUIRED"
+        },
+        {
+          "id": 63,
+          "recordNo": "RX20261207597830",
+          "risk": "HIGH",
+          "review": "PENDING"
+        }
+      ],
+      "orders": [
+        {
+          "orderNo": "MO20261207696678",
+          "status": "PENDING_AUDIT"
+        },
+        {
+          "orderNo": "MO20261207226835",
+          "status": "FINISHED"
+        },
+        {
+          "orderNo": "MO20261207769218",
+          "status": "FINISHED"
+        },
+        {
+          "orderNo": "MO20261207797941",
+          "status": "PENDING_PAY"
+        },
+        {
+          "orderNo": "MO20261207915923",
+          "status": "PENDING_AUDIT"
+        }
+      ]
+    }
+  },
+  "failures": [],
+  "steps": [
+    {
+      "name": "补会员并绑定门店",
+      "detail": "林嘉禾→门店2、许安然→门店3、蔡明轩→门店3"
+    },
+    {
+      "name": "SM广场店 登录",
+      "detail": "manager02/opto02/gaocheng/sales02 + 会员 chenyufan,zhaojiayi,13900139001"
+    },
+    {
+      "name": "SM广场店 生成号源",
+      "detail": "验光师 2 位 × 7 天 × 8 个时段，新增 0 个"
+    },
+    {
+      "name": "SM广场店 预约并到店核销",
+      "detail": "AP20261207114070 2026-12-08 09:00:00 -> ARRIVED"
+    },
+    {
+      "name": "SM广场店 预约",
+      "detail": "AP20261207370898 2026-12-08 09:30:00"
+    },
+    {
+      "name": "SM广场店 预约",
+      "detail": "AP20261207771371 2026-12-08 10:00:00"
+    },
+    {
+      "name": "SM广场店 复用语光单",
+      "detail": "RX20261207586614"
+    },
+    {
+      "name": "SM广场店 复用语光单",
+      "detail": "RX20261207529747"
+    },
+    {
+      "name": "SM广场店 验光建档",
+      "detail": "RX20261207629925 风险=NORMAL 复核=NOT_REQUIRED"
+    },
+    {
+      "name": "SM广场店 待复核处方",
+      "detail": "RX20261207810700 风险=HIGH 复核=PENDING"
+    },
+    {
+      "name": "SM广场店 补充订单",
+      "detail": "MO20261207698071 -> PENDING_AUDIT"
+    },
+    {
+      "name": "SM广场店 补充订单",
+      "detail": "MO20261207784626 -> FINISHED"
+    },
+    {
+      "name": "SM广场店 订单推进到待取镜",
+      "detail": "MO20261207267313 -> FINISHED 取镜码=S6QLDT"
+    },
+    {
+      "name": "SM广场店 订单状态",
+      "detail": "MO20261207895859 -> PENDING_PAY"
+    },
+    {
+      "name": "SM广场店 订单状态",
+      "detail": "MO20261207820618 -> PENDING_AUDIT"
+    },
+    {
+      "name": "SM广场店 镜架调修",
+      "detail": "RP20261207418805 镜架变形 -> PROCESSING"
+    },
+    {
+      "name": "SM广场店 镜架调修",
+      "detail": "RP20261207744316 螺丝松动 -> DONE"
+    },
+    {
+      "name": "SM广场店 镜架调修",
+      "detail": "RP20261207631322 鼻托更换 -> PENDING"
+    },
+    {
+      "name": "SM广场店 敏感访问工单",
+      "detail": "SUP-20261207-2A 已存在，跳过"
+    },
+    {
+      "name": "SM广场店 敏感访问工单",
+      "detail": "SUP-20261207-2B 已存在，跳过"
+    },
+    {
+      "name": "集美万达店 登录",
+      "detail": "manager03/opto03/pengbo/sales03 + 会员 suwanqing,13900139002,13900139003"
+    },
+    {
+      "name": "集美万达店 生成号源",
+      "detail": "验光师 3 位 × 7 天 × 8 个时段，新增 0 个"
+    },
+    {
+      "name": "集美万达店 预约并到店核销",
+      "detail": "AP20261207498281 2026-12-08 09:00:00 -> ARRIVED"
+    },
+    {
+      "name": "集美万达店 预约",
+      "detail": "AP20261207181468 2026-12-08 09:30:00"
+    },
+    {
+      "name": "集美万达店 预约",
+      "detail": "AP20261207974984 2026-12-08 10:30:00"
+    },
+    {
+      "name": "集美万达店 复用语光单",
+      "detail": "RX20261207828433"
+    },
+    {
+      "name": "集美万达店 验光建档",
+      "detail": "RX20261207224872 风险=NORMAL 复核=NOT_REQUIRED"
+    },
+    {
+      "name": "集美万达店 验光建档",
+      "detail": "RX20261207597830 风险=HIGH 复核=PENDING"
+    },
+    {
+      "name": "集美万达店 店长复核",
+      "detail": "#63 -> APPROVED"
+    },
+    {
+      "name": "集美万达店 待复核处方",
+      "detail": "RX20261207276716 风险=HIGH 复核=PENDING"
+    },
+    {
+      "name": "集美万达店 补充订单",
+      "detail": "MO20261207696678 -> PENDING_AUDIT"
+    },
+    {
+      "name": "集美万达店 补充订单",
+      "detail": "MO20261207226835 -> FINISHED"
+    },
+    {
+      "name": "集美万达店 订单推进到待取镜",
+      "detail": "MO20261207769218 -> FINISHED 取镜码=5WP6SH"
+    },
+    {
+      "name": "集美万达店 订单状态",
+      "detail": "MO20261207797941 -> PENDING_PAY"
+    },
+    {
+      "name": "集美万达店 订单状态",
+      "detail": "MO20261207915923 -> PENDING_AUDIT"
+    },
+    {
+      "name": "集美万达店 镜架调修",
+      "detail": "RP20261207843043 镜架变形 -> PROCESSING"
+    },
+    {
+      "name": "集美万达店 镜架调修",
+      "detail": "RP20261207463589 螺丝松动 -> DONE"
+    },
+    {
+      "name": "集美万达店 镜架调修",
+      "detail": "RP20261207393030 鼻托更换 -> PENDING"
+    },
+    {
+      "name": "集美万达店 敏感访问工单",
+      "detail": "SUP-20261207-3A 已存在，跳过"
+    },
+    {
+      "name": "集美万达店 敏感访问工单",
+      "detail": "SUP-20261207-3B 已存在，跳过"
+    }
+  ]
+}

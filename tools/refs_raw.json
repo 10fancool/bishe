@@ -1,0 +1,122 @@
+[
+  {
+    "label": "分布式与跨服务一致性",
+    "query": "microservice distributed transaction consistency inventory order",
+    "ref": "Performance Evaluation of Distributed Transaction Consistency Protocols for Microservice Architectures in Financial Systems—Focusing on 2PC/XA, TCC, and Saga Protocols[J]. Machine Learning Theory and Practice, 2026, 6(1). DOI:10.38007/ml.2026.060109.",
+    "doi": "10.38007/ml.2026.060109",
+    "year": 2026,
+    "score": 33.5
+  },
+  {
+    "label": "分布式与跨服务一致性",
+    "query": "microservice distributed transaction consistency inventory order",
+    "ref": "Chen J. Distributed Transaction Processing and Consistency Guarantee of E-Commerce Transaction Systems under Cloud-Native Architecture[C]. 2026 5th International Conference on Distributed Computing and Electrical Circuits and Electronics (ICDCECE), 2026. DOI:10.1109/icdcece68961.2026.11645832.",
+    "doi": "10.1109/icdcece68961.2026.11645832",
+    "year": 2026,
+    "score": 28.6
+  },
+  {
+    "label": "分布式与跨服务一致性",
+    "query": "microservice distributed transaction consistency inventory order",
+    "ref": "Shi X, Nie X, Cao Q. Distributed Transaction Performance and Consistency Enhancements Based on Percolator[C]. 2023 International Conference on Power, Electrical Engineering, Electronics and Control (PEEEC), 2023. DOI:10.1109/peeec60561.2023.00170.",
+    "doi": "10.1109/peeec60561.2023.00170",
+    "year": 2023,
+    "score": 24.1
+  },
+  {
+    "label": "微服务架构与业务系统",
+    "query": "spring cloud microservice architecture management information system",
+    "ref": "Zuo F, Ning C. Intelligent Chinese Composition Evaluation System Based on Spring Cloud Microservice Architecture[J]. Procedia Computer Science, 2026, 285: 1373-1380. DOI:10.1016/j.procs.2026.07.317.",
+    "doi": "10.1016/j.procs.2026.07.317",
+    "year": 2026,
+    "score": 35.9
+  },
+  {
+    "label": "微服务架构与业务系统",
+    "query": "spring cloud microservice architecture management information system",
+    "ref": "Tangian D, Lumunon E, Sendiang M. Implementation of POLIMDO Academic Information System Webservice Based on Microservice Architecture[C]. Proceedings of the 5th International Conference on Applied Science and Technology on Engineering Science, 2022. DOI:10.5220/0011756400003575.",
+    "doi": "10.5220/0011756400003575",
+    "year": 2022,
+    "score": 30.9
+  },
+  {
+    "label": "微服务架构与业务系统",
+    "query": "spring cloud microservice architecture management information system",
+    "ref": "Jia Y. Design and Implementation of Distributed Archives Management System Based on Microservice Architecture[C]. 2025 4th International Symposium on Computer Applications and Information Technology (ISCAIT), 2025. DOI:10.1109/iscait64916.2025.11010246.",
+    "doi": "10.1109/iscait64916.2025.11010246",
+    "year": 2025,
+    "score": 30.4
+  },
+  {
+    "label": "并发控制与库存超卖",
+    "query": "concurrency control inventory overselling stock",
+    "ref": "Yu H, Chen H, He X. An Inventory Concurrency Control and Priority Scheduling Algorithm for Laboratory Component Management System[C]. 2026 6th International Symposium on Computer Technology and Information Science (ISCTIS), 2026. DOI:10.1109/isctis70043.2026.11572168.",
+    "doi": "10.1109/isctis70043.2026.11572168",
+    "year": 2026,
+    "score": 20.9
+  },
+  {
+    "label": "并发控制与库存超卖",
+    "query": "concurrency control inventory overselling stock",
+    "ref": "Ağaç S, Öztürk M S. A New Stock Control Model Proposal for an Inventory System Allowing Internal Audit, Carbon Emissions, and Repair[J]. Sosyoekonomi, 2026, 34(68): 223-246. DOI:10.17233/sosyoekonomi.2026.02.09.",
+    "doi": "10.17233/sosyoekonomi.2026.02.09",
+    "year": 2026,
+    "score": 19.3
+  },
+  {
+    "label": "权限模型与数据范围",
+    "query": "role based access control data scope authorization",
+    "ref": "Margam M. Understanding Authentication and Authorization: A Comparative Analysis of Role-Based Access Control (RBAC), Attribute-Based Access Control (ABAC), and Relationship-Based Access Control (ReBAC) Authorization Models[J]. International Journal of Advanced Computer Science and Applications, 2026, 17(2). DOI:10.14569/ijacsa.2026.0170211.",
+    "doi": "10.14569/ijacsa.2026.0170211",
+    "year": 2026,
+    "score": 36.0
+  },
+  {
+    "label": "权限模型与数据范围",
+    "query": "role based access control data scope authorization",
+    "ref": "Rostami G. Role-based Access Control (RBAC) Authorization in Kubernetes[J]. Journal of ICT Standardization, 2023. DOI:10.13052/jicts2245-800x.1132.",
+    "doi": "10.13052/jicts2245-800x.1132",
+    "year": 2023,
+    "score": 33.3
+  },
+  {
+    "label": "权限模型与数据范围",
+    "query": "role based access control data scope authorization",
+    "ref": "SECURE HEALTH CARE DATA USING PAILLIER CRYPTOGRAPHY AND LONG SHORT-TERM MEMORY INFUSED ARTIFICIAL NEURAL NETWORK WITH ROLE BASED ACCESS CONTROL FOR ATTACK DETECTION AND AUTHORIZATION[J]. Acta Innovations, 2026, 63(1s). DOI:10.62441/actainnovations.v63i1s.1485.",
+    "doi": "10.62441/actainnovations.v63i1s.1485",
+    "year": 2026,
+    "score": 32.0
+  },
+  {
+    "label": "订单状态机与业务流程",
+    "query": "finite state machine order processing workflow e-commerce",
+    "ref": "Pribadi F A, Firdausi A T, Arhandi P P. Finite State Machine in Chatbot Line E-Commerce Design Using NodeJs MongoDb and Express[J]. Jurnal Informatika Polinema, 2023, 10(1). DOI:10.33795/jip.v10i1.1501.",
+    "doi": "10.33795/jip.v10i1.1501",
+    "year": 2023,
+    "score": 22.6
+  },
+  {
+    "label": "订单状态机与业务流程",
+    "query": "finite state machine order processing workflow e-commerce",
+    "ref": "Wang Y, Watling R, Qiu J, et al. GSpecPal: Speculation-Centric Finite State Machine Parallelization on GPUs[C]. 2022 IEEE International Parallel and Distributed Processing Symposium (IPDPS), 2022. DOI:10.1109/ipdps53621.2022.00053.",
+    "doi": "10.1109/ipdps53621.2022.00053",
+    "year": 2022,
+    "score": 21.7
+  },
+  {
+    "label": "订单状态机与业务流程",
+    "query": "finite state machine order processing workflow e-commerce",
+    "ref": "Kang L, Ai X. CPU Instruction Verification Test Sequence Generation Method Based on Finite State Machine[C]. 2024 9th International Conference on Intelligent Computing and Signal Processing (ICSP), 2024. DOI:10.1109/icsp62122.2024.10743479.",
+    "doi": "10.1109/icsp62122.2024.10743479",
+    "year": 2024,
+    "score": 21.4
+  },
+  {
+    "label": "视光与眼镜零售信息化",
+    "query": "optometry electronic health record refraction clinic management system",
+    "ref": "Kemchoknatee P, Sunlakaviset P, Khieokhoen N, et al. A Comparison of Autorefraction and Subjective Refraction in an Academic Optometry Clinic[J]. Cureus, 2023. DOI:10.7759/cureus.37448.",
+    "doi": "10.7759/cureus.37448",
+    "year": 2023,
+    "score": 26.8
+  }
+]
